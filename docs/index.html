@@ -5,18 +5,19 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; frame-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>GRC: Vanguard — The Governance Wars</title><meta name="description" content="Duel the villains of enterprise governance in an original tactical fantasy card game.">
-<link rel="stylesheet" href="style.css" integrity="sha384-NXgRRM2GLZElYUwtjWKy0kdp2QAwMHmYSjWsVdOnxIc6iU+jo/M09LWTmt1VX1E5">
+<link rel="stylesheet" href="style.css" integrity="sha384-hlReI/BV4+gqgDdgrrBDkLYZezL593UauxW+CiWgZZKgwKS6bMGlxSX5/k+nKm5f">
 </head>
 <body>
 <audio id="battleMusic" loop preload="metadata"><source src="assets/vanguard-organ.flac" type="audio/flac"><source src="assets/vanguard-organ.mp3" type="audio/mpeg"></audio>
 <audio id="victoryMusic" preload="metadata"><source src="assets/victory.flac" type="audio/flac"><source src="assets/victory.mp3" type="audio/mpeg"></audio>
 <header class="topbar">
   <button class="brand" id="home" aria-label="I on GRC — return to encounter selection"><img class="brandLogo" src="assets/i-on-grc-logo.png" width="450" height="130" alt="I on GRC"></button>
+  <div class="creatorCredit" role="group" aria-label="Creator credits"><span class="creditName">Created by <strong>John Flack</strong></span><span class="creditLinks"><a href="https://jtflack-grc.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Portfolio</a><a href="https://www.linkedin.com/in/john-flack" target="_blank" rel="noopener noreferrer">LinkedIn</a></span></div>
   <div class="top-center" id="topStatus">GRC: VANGUARD · THE GOVERNANCE WARS</div>
   <div class="top-nav"><button id="collection" class="navBtn">Collection</button><button id="rules" class="navBtn">Rules</button><button id="effects" class="navBtn" title="Toggle between lighter and full visual effects" aria-pressed="false">FX: Smooth</button><button id="sound" class="navBtn soundBtn" aria-pressed="true" aria-label="Sound on">♪ <span>Sound on</span></button><input id="volume" type="range" min="0" max="100" value="45" aria-label="Audio volume"></div>
 </header>
 <section class="lobbyTitle" aria-labelledby="gameTitle"><h1 id="gameTitle">GRC: VANGUARD</h1><p><span>THE GOVERNANCE WARS</span></p></section>
-<main id="app"></main><footer class="creatorCredit" aria-label="Creator credits"><span>Created by <strong>John Flack</strong></span><a href="https://jtflack-grc.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Portfolio</a><a href="https://www.linkedin.com/in/john-flack" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer><noscript><p>This game requires JavaScript. Enable it in a current browser to play.</p></noscript>
+<main id="app"></main><noscript><p>This game requires JavaScript. Enable it in a current browser to play.</p></noscript>
 <div id="fx" aria-live="polite"></div>
 <dialog id="rulesDialog" aria-labelledby="rulesTitle"><div class="modalHeader"><h2 id="rulesTitle">Field manual</h2><button class="navBtn" data-close="rulesDialog" autofocus>Close</button></div>
 <h3>Win the duel</h3><p>Break the Villain's resolve before the end of Turn 6 (Turn 7 in Story mode). Story mode starts with lower exposure, higher trust, reduced enemy resolve, weaker attacks, four ready mana sources, and six guaranteed Attack cards. If actual exposure reaches 100 or organizational trust reaches zero, you lose. Every Villain shows its next attack, including special effects and weaknesses.</p>
