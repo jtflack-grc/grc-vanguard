@@ -38,7 +38,7 @@ Designed for current Chromium-family browsers, Firefox, Safari and mobile equiva
 
 ## Privacy
 
-Only game progress and audio/FX preferences are stored in browser local storage; the game itself has no authentication, tracking, uploads, cookies, or network APIs. The host can log routine HTTP requests, including visitor IP addresses. Never use real enterprise, personal or regulated data in this game. Scores and saves are not authoritative: users may edit their own client state; no server-side ranking or prizes are supported.
+Only game progress, a bounded local playthrough stage and audio/FX preferences are stored in browser local storage; the game itself has no authentication, tracking, uploads, cookies, or network APIs. The host can log routine HTTP requests, including visitor IP addresses. The entrance includes two explicitly allowed creator-credit links (Portfolio and LinkedIn), opened only by player action in a new tab with no opener or referrer. The original I on GRC logo is bundled locally. No third-party runtime resources or background connections were added. Never use real enterprise, personal or regulated data in this game. Scores and saves are not authoritative: users may edit their own client state; no server-side ranking or prizes are supported.
 
 ## Audio credits
 

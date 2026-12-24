@@ -78,6 +78,32 @@ for(let i=0;i<2000;i++){
  o[k]=values[Math.floor(rnd()*values.length)];const r=G.restore(s);
  if(r){invariant(r);for(const c of [...r.hand,...r.board,...r.deck,...r.discard])assert(G.C.some(base=>base.id===c.id&&base.h===c.h&&base.art===c.art&&base.dmg===c.dmg));canonicalized++}else rejected++;
 }
+// Playthrough schedule regression: no chance on the first duel, guaranteed
+// second fresh duel, and normal rarity forever thereafter. Reload/resume
+// preserves the bounded stage. Legacy recipients do not get a duplicate.
+assert.deepEqual(G.nextCatSchedule(G.catStage(null,false,false)),{policy:'off',stage:1});
+assert.deepEqual(G.nextCatSchedule(G.catStage(1,false,true)),{policy:'guarantee',stage:2});
+assert.deepEqual(G.nextCatSchedule(G.catStage(2,false,true)),{policy:'rare',stage:2});
+assert.deepEqual(G.nextCatSchedule(G.catStage(null,true,true)),{policy:'rare',stage:2});
+assert.deepEqual(G.nextCatSchedule(G.catStage(null,false,true)),{policy:'guarantee',stage:2});
+for(const malformed of [undefined,null,{},[],false,true,-1,3,1.5,NaN,Infinity,'1','__proto__',1e100]){
+ assert.equal(G.catStage(malformed,false,false),0);
+ assert.equal(G.catStage(malformed,true,true),2);
+}
+for(const villain of G.V)for(const mode of allowed){
+ let stage=G.catStage(null,false,false);
+ let next=G.nextCatSchedule(stage);
+ let first=G.create(villain.id,()=>0,mode,next.policy);
+ assert(![...first.hand,...first.deck].some(c=>c.id===G.CAT.id),'first duel must never contain the secret, even with a lucky random roll');
+ assert(G.restore(clone(first)));stage=G.catStage(next.stage,false,true);
+ next=G.nextCatSchedule(stage);let second=G.create(villain.id,()=>.99,mode,next.policy);
+ assert.equal(second.hand.filter(c=>c.id===G.CAT.id).length,1,'second duel guarantees exactly one in the opening hand');
+ stage=G.catStage(next.stage,false,true);next=G.nextCatSchedule(stage);
+ assert.equal(next.policy,'rare');assert.equal(next.stage,2);
+ let third=G.create(villain.id,()=>.99,mode,next.policy);assert(![...third.hand,...third.deck].some(c=>c.id===G.CAT.id));
+ let lucky=G.create(villain.id,()=>0,mode,next.policy);assert([...lucky.hand,...lucky.deck].some(c=>c.id===G.CAT.id));
+}
+console.log('Second-duel schedule verified across 24 villain/difficulty combinations (first off, second guaranteed, later rare; bounded migration).');
 // Secret-card path: guaranteed once by the UI; one copy, no mana, all
 // armor/resolve removed, no public collection entry, canonical restore.
 let guaranteedCats=0,rareCats=0,rareTrials=10000;
@@ -125,10 +151,10 @@ const dist=path.join(__dirname,BASE),html=fs.readFileSync(path.join(dist,'index.
 const files=fs.readdirSync(dist,{withFileTypes:true});
 assert.deepEqual(files.map(f=>f.name).sort(),['.nojekyll','app.js','assets','engine.js','index.html','style.css'].sort());
 const assetNames=fs.readdirSync(path.join(dist,'assets')).sort();
-const expected=['armor-crack.mp3','black-cat.webp','cat-meow.mp3','cat-victory.mp3','cast.mp3','draw.mp3','encounter-hall.webp','guard.mp3','laugh-deep.mp3','laugh-iron.mp3','laugh-wraith.mp3','mana-refresh.mp3','play.mp3','sheet0.webp','sheet1.webp','sheet2.webp','sheet3.webp','sheet4.webp','strike.mp3','tap.mp3','vanguard-organ.flac','vanguard-organ.mp3','victory-hall.webp','victory-hit.mp3','victory.flac','victory.mp3','villain-impact.mp3','windup.mp3'].sort();
+const expected=['armor-crack.mp3','black-cat.webp','cat-meow.mp3','cat-victory.mp3','cast.mp3','draw.mp3','encounter-hall.webp','guard.mp3','i-on-grc-logo.png','laugh-deep.mp3','laugh-iron.mp3','laugh-wraith.mp3','mana-refresh.mp3','play.mp3','sheet0.webp','sheet1.webp','sheet2.webp','sheet3.webp','sheet4.webp','strike.mp3','tap.mp3','vanguard-organ.flac','vanguard-organ.mp3','victory-hall.webp','victory-hit.mp3','victory.flac','victory.mp3','villain-impact.mp3','windup.mp3'].sort();
 assert.deepEqual(assetNames,expected,'unexpected asset');
 for(const file of files)assert(!file.isSymbolicLink());
-for(const name of assetNames){const p=path.join(dist,'assets',name);assert(fs.lstatSync(p).isFile()&&!fs.lstatSync(p).isSymbolicLink());const buf=fs.readFileSync(p);assert(buf.length<25*1024*1024);if(name.endsWith('.webp'))assert(buf.toString('ascii',0,4)==='RIFF'&&buf.toString('ascii',8,12)==='WEBP');else if(name.endsWith('.flac'))assert.equal(buf.toString('ascii',0,4),'fLaC');else assert(buf.toString('ascii',0,3)==='ID3'||(buf[0]===255&&(buf[1]&224)===224));}
+for(const name of assetNames){const p=path.join(dist,'assets',name);assert(fs.lstatSync(p).isFile()&&!fs.lstatSync(p).isSymbolicLink());const buf=fs.readFileSync(p);assert(buf.length<25*1024*1024);if(name.endsWith('.webp'))assert(buf.toString('ascii',0,4)==='RIFF'&&buf.toString('ascii',8,12)==='WEBP');else if(name.endsWith('.png'))assert(buf.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));else if(name.endsWith('.flac'))assert.equal(buf.toString('ascii',0,4),'fLaC');else assert(buf.toString('ascii',0,3)==='ID3'||(buf[0]===255&&(buf[1]&224)===224));}
 const csp=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1];assert(csp);for(const term of ["default-src 'none'","script-src 'self'","style-src 'self'","connect-src 'none'","object-src 'none'","base-uri 'none'","form-action 'none'","worker-src 'none'","frame-src 'none'"])assert(csp.includes(term));assert(!/unsafe-inline|unsafe-eval|https?:|\*/.test(csp));
 assert(!/<(?:iframe|object|embed|form|base)\b|\son\w+\s*=|\sstyle\s*=/i.test(html));
 assert(html.includes('name="referrer" content="no-referrer"'));
@@ -138,8 +164,18 @@ for(const f of ['app.js','engine.js','style.css']){
 }
 const js=fs.readFileSync(path.join(dist,'app.js'),'utf8')+'\n'+fs.readFileSync(path.join(dist,'engine.js'),'utf8');
 assert(!/\beval\s*\(|\bnew\s+Function\s*\(|\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bsendBeacon\s*\(|\bpostMessage\s*\(|\bserviceWorker\b|\bindexedDB\b|\bdocument\.cookie\b|\bimport\s*\(/.test(js));
-assert(!/https?:\/\/|\/\/cdn\.|@import\s/i.test(html+js+css));
-for(const m of html.matchAll(/\b(?:src|href)="([^"]+)"/g))assert(fs.existsSync(path.join(dist,m[1])),'missing '+m[1]);
+// Only two exact, static, user-activated external credit anchors are allowed.
+// These are not remote resources. They open with no opener/referrer; CSP
+// still forbids all background connections and third-party executable assets.
+const creditLinks=['https://jtflack-grc.github.io/portfolio/','https://www.linkedin.com/in/john-flack'];
+const seenCredits=[];let creditStripped=html.replace(/<a\b[^>]*>/gi,tag=>{
+ const href=tag.match(/\bhref="([^"]+)"/)?.[1];assert(creditLinks.includes(href),'unexpected external anchor');
+ assert(/\btarget="_blank"/.test(tag)&&/\brel="noopener noreferrer"/.test(tag),'unsafe credit navigation');
+ seenCredits.push(href);return tag.replace('href="'+href+'"','href=""');
+});
+assert.deepEqual(seenCredits.sort(),creditLinks.slice().sort());
+assert(!/https?:\/\/|\/\/cdn\.|@import\s/i.test(creditStripped+js+css));
+for(const m of html.matchAll(/\b(src|href)="([^"]+)"/g)){if(m[1]==='href'&&creditLinks.includes(m[2]))continue;assert(fs.existsSync(path.join(dist,m[2])),'missing '+m[2]);}
 for(const m of css.matchAll(/url\(["']?([^)"']+)["']?\)/g))assert(fs.existsSync(path.join(dist,m[1])),'missing CSS '+m[1]);
 for(const m of js.matchAll(/"assets\/([^"]+\.mp3)"/g))assert(assetNames.includes(m[1]),'missing SFX '+m[1]);
 const pkg=JSON.parse(fs.readFileSync(path.join(__dirname,'package.json'))),lock=JSON.parse(fs.readFileSync(path.join(__dirname,'package-lock.json')));

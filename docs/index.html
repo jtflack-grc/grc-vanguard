@@ -5,17 +5,17 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; frame-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>GRC: Vanguard — The Governance Wars</title><meta name="description" content="Duel the villains of enterprise governance in an original tactical fantasy card game.">
-<link rel="stylesheet" href="style.css" integrity="sha384-0t8FnqANCYqCqVVlcNz5qOFcoe1ArojLuYo5cxAplyyjHrimtnetN/haQDaNdaRH">
+<link rel="stylesheet" href="style.css" integrity="sha384-z3rW7dBcbfK9AHh12uo0pjzjPujKblVtO+y5QytPEQMyWd/Rzs1HbRhlzH8GF8TB">
 </head>
 <body>
 <audio id="battleMusic" loop preload="metadata"><source src="assets/vanguard-organ.flac" type="audio/flac"><source src="assets/vanguard-organ.mp3" type="audio/mpeg"></audio>
 <audio id="victoryMusic" preload="metadata"><source src="assets/victory.flac" type="audio/flac"><source src="assets/victory.mp3" type="audio/mpeg"></audio>
 <header class="topbar">
-  <button class="brand" id="home" aria-label="Return to encounter selection"><span class="brandSigil">◇</span><span><small>i on GRC</small><strong>GRC<span>:</span> VANGUARD</strong></span></button>
-  <div class="top-center" id="topStatus">THE GOVERNANCE WARS</div>
+  <button class="brand" id="home" aria-label="I on GRC — return to encounter selection"><img class="brandLogo" src="assets/i-on-grc-logo.png" width="450" height="130" alt="I on GRC"></button>
+  <div class="top-center" id="topStatus">GRC: VANGUARD · THE GOVERNANCE WARS</div>
   <div class="top-nav"><button id="collection" class="navBtn">Collection</button><button id="rules" class="navBtn">Rules</button><button id="effects" class="navBtn" title="Toggle between lighter and full visual effects" aria-pressed="false">FX: Smooth</button><button id="sound" class="navBtn soundBtn" aria-pressed="true" aria-label="Sound on">♪ <span>Sound on</span></button><input id="volume" type="range" min="0" max="100" value="45" aria-label="Audio volume"></div>
 </header>
-<main id="app"></main><noscript><p>This game requires JavaScript. Enable it in a current browser to play.</p></noscript>
+<main id="app"></main><footer class="creatorCredit" aria-label="Creator credits"><span>Created by <strong>John Flack</strong></span><a href="https://jtflack-grc.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Portfolio</a><a href="https://www.linkedin.com/in/john-flack" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer><noscript><p>This game requires JavaScript. Enable it in a current browser to play.</p></noscript>
 <div id="fx" aria-live="polite"></div>
 <dialog id="rulesDialog"><div class="modalHeader"><h2>Field manual</h2><button class="navBtn" data-close="rulesDialog">Close</button></div>
 <h3>Win the duel</h3><p>Break the Villain's resolve before the end of Turn 6 (Turn 7 in Story mode). Story mode starts with lower exposure, higher trust, reduced enemy resolve, weaker attacks, four ready mana sources, and six guaranteed Attack cards. If actual exposure reaches 100 or organizational trust reaches zero, you lose. Every Villain shows its next attack, including special effects and weaknesses.</p>
@@ -26,6 +26,6 @@
 <p class="muted">This is an original tactical game; exposure and compliance are fictional scores, not FAIR calculations. An original organ-led orchestral soundtrack accompanies the duel, and a separate brass fanfare celebrates victory. Villain turns show preparation, attack and the resolved effect before returning control. Smooth effects mode reduces background motion without removing combat animations. Sound can be disabled at any time.</p>
 </dialog>
 <dialog id="collectionDialog" class="collectionDialog"><div class="modalHeader"><div><span class="kicker">THE ARCHIVE</span><h2>Card collection</h2></div><button class="navBtn" data-close="collectionDialog">Close</button></div><div id="collectionFilters" class="filters"></div><div id="collectionGrid" class="collectionGrid"></div></dialog>
-<script src="engine.js" integrity="sha384-Suf0sot3ua0QVOQvFrXS0tFy4uG6ZgqkqNZD+pKblVX3NBsde0Tjf4UpUvYKIUYm"></script><script src="app.js" integrity="sha384-gY3OUTCRL6LaeQfdPB5o61K8RACWWQ6QjrhyuEWdsp3LOvK3OhJWbL7lwqaKOUYe"></script>
+<script src="engine.js" integrity="sha384-C5xec9CISBNrrxPYOdj6bK9YtEhKVLjq71J+4wDME089ZuJnLblTOLqRqD0QGTBt"></script><script src="app.js" integrity="sha384-1kxwbOymYtSUjZVhXhKhiPVyhOCd4DufodPrThujVq/UDSNvA+B4Y6ROFxRW860B"></script>
 </body>
 </html>

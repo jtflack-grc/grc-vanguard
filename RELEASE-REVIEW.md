@@ -38,3 +38,7 @@ No guarantee against all CVEs: the host, browser, codec/OS and build machine rem
 ### Pages-specific asset check
 
 The organ loop was resampled from the private 48 kHz stereo master to 44.1 kHz/16-bit stereo FLAC for the GitHub transfer limit. It was decoded and duration verified (167.975 seconds, unchanged within sample rounding). Other shipped audio assets are unchanged. The Pages-specific hash manifest was regenerated and the entire release gate rerun against these exact files. 
+
+### Follow-up: branding and second-playthrough progression
+
+The release gate was rerun after replacing the header mark with the existing portfolio logo and adding two deliberate, exact allowlisted external credit anchors (new-tab, noopener/noreferrer). No policy relaxation, new dependencies, executable assets or network API changes were needed. The public game now contains 34 integrity-checked files. Added regressions check the bounded local progression across all 24 villain/difficulty combinations, reload/resume, legacy migration and malformed stored stage inputs. The existing 2,880 duel, 10,000 rarity-trial, hostile-save and SRI/CSP checks still pass. npm audit: 0 reported vulnerabilities. The static release manifest was regenerated for the updated game.

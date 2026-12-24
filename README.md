@@ -89,13 +89,13 @@ No, we're not telling you where to find him. That's the point.
 
 ## From the developer
 
-About a year ago, we made some rather questionable GRC-themed trading cards. On Christmas Eve 2026, with a quiet workday and a few spare AI cycles, I thought: why not make them into an actual game?
+About a year ago, we made some rather questionable GRC-themed trading cards. This time around, we wanted to turn them into an actual game.
 
-Several hours later, here we are. Original cards. Evil bosses. A pipe organ. A cat. And because this is a GRC project, of course we ran an assurance review before releasing it.
+And here we are. Original cards. Evil bosses. A pipe organ. A cat. And because this is a GRC project, of course we ran an assurance review before releasing it.
 
 It's a bit ridiculous. It's meant to be. Have fun with it.
 
-— **John Flack, I on GRC**
+— **John Flack, I on GRC** · [Portfolio](https://jtflack-grc.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/john-flack)
 
 <p align="center"><img src="docs/assets/victory-hall.webp" alt="The Council's triumphant golden hall, actual victory background artwork." width="100%"></p>
 

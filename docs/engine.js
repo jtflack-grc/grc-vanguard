@@ -62,6 +62,18 @@ const V=[
  intent("Governance Breakdown",13,8,"Evidence can prevent a mana lock.",{special:"lock",rep:5}),
  intent("Irreversible Cascade",20,8,"The enterprise is pushed to its limit.",{special:"stun"})]}
 ];
+// Local playthrough progression is intentionally only three states (0, 1, 2).
+// An old profile that has already received its one guaranteed secret skips
+// that guarantee; resuming an existing duel never advances the schedule.
+function catStage(value,legacyDealt=false,hasSavedDuel=false){
+ if(legacyDealt===true)return 2;
+ const stage=Number.isInteger(value)&&value>=0&&value<=2?value:0;
+ return Math.max(stage,hasSavedDuel===true?1:0);
+}
+function nextCatSchedule(value){
+ const stage=catStage(value);
+ return {policy:stage===0?"off":stage===1?"guarantee":"rare",stage:Math.min(2,stage+1)};
+}
 const LIMIT=6;
 const STORY_LIMIT=7;
 const resolveFor=(villain,mode)=>Math.round(villain.hp*(mode==="veteran"?1.22:mode==="story"?.60:1));
@@ -178,5 +190,5 @@ function description(c){if(c.wipe)return "Erase all Villain resolve and armor. N
 for(const house of Object.values(H))Object.freeze(house);
 Object.freeze(H);for(const c of C)Object.freeze(c);Object.freeze(C);
 for(const v of V){for(const a of v.intents)Object.freeze(a);Object.freeze(v.intents);Object.freeze(v)}Object.freeze(V);
-global.Vanguard=Object.freeze({H,C,CAT,V,LIMIT,STORY_LIMIT,resolveFor,previewDamage,create,restore,draw,currentIntent,description,addMana,tap,chargeAll,available,canPay,canPlay,canActivate,play,activate,retire,enemyAttack,nextTurn});if(typeof module!=="undefined")module.exports=global.Vanguard;
+global.Vanguard=Object.freeze({H,C,CAT,V,LIMIT,STORY_LIMIT,catStage,nextCatSchedule,resolveFor,previewDamage,create,restore,draw,currentIntent,description,addMana,tap,chargeAll,available,canPay,canPlay,canActivate,play,activate,retire,enemyAttack,nextTurn});if(typeof module!=="undefined")module.exports=global.Vanguard;
 })(typeof window!=="undefined"?window:globalThis);
