@@ -34,33 +34,33 @@ const V=[
  intent("Paper Fortress",8,3,"Wraps itself in layers of false documentation.",{armor:8}),
  intent("Empty Attestation",13,6,"The audit fails when it matters.",{rep:5,special:"illusion"})]},
 {id:"banshee",name:"The Vendor Banshee",sub:"The Screaming Chain",hp:58,weak:"o",art:22,difficulty:"Standard",flavor:"Every forgotten dependency has a voice.",intents:[
- intent("Inherited Exposure",13,3,"A vendor passes its unmanaged risk downstream."),
+ intent("Inherited Exposure",13,3,"Your vendor's problem is now your problem."),
  intent("Chain of Dependency",10,5,"Locks one mana source next turn. Evidence prevents the lock.",{special:"lock"}),
- intent("Screaming Contract",14,5,"Unobserved fourth-party risk arrives.") ]},
+ intent("Screaming Contract",14,5,"Here comes the fourth party nobody checked.") ]},
 {id:"mimic",name:"The Evidence Mimic",sub:"It Looks Like Evidence",hp:56,weak:"t",art:23,difficulty:"Standard",flavor:"It feeds on screenshots, stale attestations and unchecked claims.",intents:[
  intent("Forged Evidence",9,7,"False evidence inflates reported compliance and grants armor.",{armor:5,rep:9,special:"illusion"}),
  intent("False Positive",11,4,"Stuns your leftmost deployed card next turn.",{special:"stun"}),
  intent("Audit Ambush",13,8,"A material finding shatters trust.") ]},
-{id:"automaton",name:"The Legacy Revenant",sub:"It Has Always Worked",hp:67,weak:"b",art:24,difficulty:"Hard",flavor:"Something ancient still powers the city. It is starting to fail.",intents:[
- intent("Deferred Maintenance",15,2,"Legacy debt compounds into an outage."),
+{id:"automaton",name:"The Legacy Revenant",sub:"It's Always Worked",hp:67,weak:"b",art:24,difficulty:"Hard",flavor:"Something ancient still powers the city. It's starting to fail.",intents:[
+ intent("Deferred Maintenance",15,2,"All that deferred maintenance finally catches up with you."),
  intent("Unsupported Dependency",10,4,"A hardened old system raises armor and may lock a source.",{armor:6,special:"lock"}),
- intent("Critical Failure",18,4,"A fault propagates through the operating environment.") ]},
+ intent("Critical Failure",18,4,"One thing breaks, and everything that depends on it goes down.") ]},
 {id:"malboro",name:"The Exception Wraith",sub:"Just This Once",hp:65,weak:"t",art:25,difficulty:"Hard",flavor:"Temporary exceptions have outlived their owners.",intents:[
  intent("Expired Waiver",12,6,"An exception becomes a permanent gap."),
  intent("Unchecked Authority",9,7,"Stuns one deployed card unless you have Evidence.",{special:"stun"}),
- intent("Permanent Exception",15,7,"A cumulative failure of accountability.") ]},
-{id:"override",name:"The Executive Override",sub:"Approved Above Your Pay Grade",hp:70,weak:"o",art:26,difficulty:"Hard",flavor:"Deadline is the only control that matters.",intents:[
+ intent("Permanent Exception",15,7,"That temporary exception isn't so temporary anymore.") ]},
+{id:"override",name:"The Executive Override",sub:"Approved Above Your Pay Grade",hp:70,weak:"o",art:26,difficulty:"Hard",flavor:"The deadline's the only control that matters.",intents:[
  intent("Ignore the Finding",11,8,"Trust erodes while reported compliance improves.",{rep:8,special:"illusion"}),
- intent("Emergency Approval",14,5,"Locks one mana source unless Evidence intervenes.",{special:"lock"}),
- intent("No Accountability",15,9,"Business pressure overwhelms the council.") ]},
+ intent("Emergency Approval",14,5,"Locks one mana source unless you've got Evidence.",{special:"lock"}),
+ intent("No Accountability",15,9,"Just get it done. We'll sort out the controls later.") ]},
 {id:"outage",name:"The Friday Release",sub:"What Could Possibly Go Wrong?",hp:72,weak:"b",art:27,difficulty:"Hard",flavor:"The change window closes. The incident bridge opens.",intents:[
  intent("Unreviewed Change",15,4,"An unexpected production fault."),
  intent("Blast Radius",17,3,"The fault cascades and stuns one deployed card.",{special:"stun"}),
- intent("Failed Rollback",19,5,"The restoration plan is untested.") ]},
+ intent("Failed Rollback",19,5,"Nobody tested the rollback.") ]},
 {id:"singularity",name:"The Uncontrolled Enterprise",sub:"Final Reckoning",hp:83,weak:null,art:28,difficulty:"Expert",flavor:"Budget, pressure, legacy debt and false assurance converge.",intents:[
  intent("Systemic Shock",16,6,"A cascade of interconnected failures.",{armor:5}),
  intent("Governance Breakdown",13,8,"Evidence can prevent a mana lock.",{special:"lock",rep:5}),
- intent("Irreversible Cascade",20,8,"The enterprise is pushed to its limit.",{special:"stun"})]}
+ intent("Irreversible Cascade",20,8,"Everything's breaking at once.",{special:"stun"})]}
 ];
 // Local playthrough progression is intentionally only three states (0, 1, 2).
 // An old profile that has already received its one guaranteed secret skips
@@ -152,7 +152,7 @@ function canActivate(s,c){return !s.outcome&&s.phase==="player"&&!!c&&!c.used&&!
 function previewDamage(s,c){if(!s||!c?.dmg)return 0;if(c.wipe)return s.enemy.resolve;const raw=c.dmg+(s.enemy.weak===c.h?1:0)+s.marks*2;return Math.min(s.enemy.resolve,Math.max(0,raw-(c.pierce||c.breakArmor?0:s.enemy.armor)))}
 function effect(s,c){
  let e={title:c.name,ability:c.ability,house:c.h,damage:0,blocked:0,guard:0,heal:0,trust:0,marks:0,evidence:0,draw:0,rep:0,broken:0,weakness:false};
- if(c.wipe){e.secret=true;e.damage=s.enemy.resolve;e.broken=s.enemy.armor;s.enemy.resolve=0;s.enemy.armor=0; e.text="All resolve and armor erased.";log(s,c.name+" — "+e.text);s.last=e;s.outcome="victory";log(s,s.enemy.name+" defeated. The enterprise endures.");return e}
+ if(c.wipe){e.secret=true;e.damage=s.enemy.resolve;e.broken=s.enemy.armor;s.enemy.resolve=0;s.enemy.armor=0; e.text="All resolve and armor erased.";log(s,c.name+": "+e.text);s.last=e;s.outcome="victory";log(s,s.enemy.name+" defeated. The enterprise endures.");return e}
  if(c.breakArmor&&s.enemy.armor){e.broken=s.enemy.armor;s.enemy.armor=0}
  if(c.dmg){
   let n=c.dmg+(s.enemy.weak===c.h?1:0);e.weakness=s.enemy.weak===c.h;
@@ -168,13 +168,13 @@ function effect(s,c){
  if(c.draw)e.draw=draw(s,c.draw).length;
  if(c.rep){e.rep=clamp(s.reported+c.rep)-s.reported;s.reported+=e.rep}
  let details=[];if(e.damage)details.push("−"+e.damage+" resolve");if(e.blocked)details.push(e.blocked+" blocked");if(e.broken)details.push(e.broken+" armor broken");if(e.guard)details.push("+"+e.guard+" guard");if(e.heal)details.push("−"+e.heal+" exposure");if(e.trust)details.push("+"+e.trust+" trust");if(e.marks)details.push("+"+e.marks+" insight");if(e.evidence)details.push("+"+e.evidence+" evidence");if(e.draw)details.push("draw "+e.draw);if(e.rep)details.push(e.rep+" reported");
- e.text=details.join(" · ")||"No additional effect";log(s,c.name+" — "+e.text);s.last=e;
+ e.text=details.join(" · ")||"No extra effect";log(s,c.name+": "+e.text);s.last=e;
  if(s.enemy.resolve===0){s.outcome="victory";log(s,s.enemy.name+" defeated. The enterprise endures.")}
  return e
 }
 function play(s,id){let i=s.hand.findIndex(c=>c.uid===id),c=s.hand[i];if(!canPlay(s,c))return false;if(!c.wipe)spend(s,c.h,c.cost);s.hand.splice(i,1);if(c.type==="Tactic")s.discard.push(c);else{s.board.push({...c,used:true,stun:false})}return effect(s,c)}
 function activate(s,id){let c=s.board.find(x=>x.uid===id);if(!canActivate(s,c))return false;spend(s,c.h,1);c.used=true;return effect(s,c)}
-function retire(s,id){let i=s.board.findIndex(c=>c.uid===id);if(i<0||s.phase!=="player"||s.outcome)return false;s.discard.push(s.board.splice(i,1)[0]);log(s,"A deployed card has been retired.");return true}
+function retire(s,id){let i=s.board.findIndex(c=>c.uid===id);if(i<0||s.phase!=="player"||s.outcome)return false;s.discard.push(s.board.splice(i,1)[0]);log(s,"You retired a council card.");return true}
 function enemyAttack(s){if(s.outcome||s.phase!=="player")return false;s.phase="enemy";let a=currentIntent(s),guard=Math.min(s.guard,a.ex),actual=a.ex-guard;let tr=a.trust,blockedSpecial=false,locked=false,stunned=false;
  s.guard=0;s.exposure=clamp(s.exposure+actual);s.trust=clamp(s.trust-tr);
  let special=a.special;if(special&&s.evidence>0){s.evidence--;blockedSpecial=true}
@@ -182,11 +182,11 @@ function enemyAttack(s){if(s.outcome||s.phase!=="player")return false;s.phase="e
  if(a.rep&&!(special==="illusion"&&blockedSpecial))s.reported=clamp(s.reported+a.rep);
  if(!blockedSpecial&&special==="lock")locked=true;if(!blockedSpecial&&special==="stun"&&s.board.length)stunned=true;
  let e={title:s.enemy.name,ability:a.name,damage:actual,trust:tr,guard,blockedSpecial,locked,stunned,armor:!(special==="illusion"&&blockedSpecial)?(a.armor||0):0,text:"+"+actual+" exposure · −"+tr+" trust"+(guard?" · "+guard+" guarded":"")+(blockedSpecial?" · Evidence countered the special":locked?" · Mana source locked":stunned?" · Deployed card stunned":"")};
- s.last=e;s.pending={locked,stunned};log(s,a.name+" — "+e.text);
+ s.last=e;s.pending={locked,stunned};log(s,a.name+": "+e.text);
  if(s.exposure>=100||s.trust<=0){s.outcome="collapse";s.phase="player"}else if(s.round>=s.maxRounds){s.outcome="timeout";s.phase="player"}return e
 }
-function nextTurn(s){if(s.outcome||s.phase!=="enemy")return false;s.round++;s.phase="player";s.added=false;s.mana.forEach(m=>m.state="ready");if(s.pending?.locked&&s.mana.length)s.mana[0].state="locked";s.board.forEach(c=>{c.used=false;c.stun=false});if(s.pending?.stunned&&s.board.length)s.board[0].stun=true;s.pending=null;draw(s,2);log(s,"Turn "+s.round+" — mana refreshed; two cards drawn.");return true}
-function description(c){if(c.wipe)return "Erase all Villain resolve and armor. No mana required.";let a=[];if(c.breakArmor)a.push("Break all enemy armor");if(c.dmg)a.push(c.dmg+" damage"+(c.pierce?" (piercing)":""));if(c.guard)a.push("+"+c.guard+" guard");if(c.heal)a.push("−"+c.heal+" exposure");if(c.trust)a.push("+"+c.trust+" trust");if(c.mark)a.push("+"+c.mark+" insight");if(c.evidence)a.push("+"+c.evidence+" evidence");if(c.draw)a.push("draw "+c.draw);if(c.rep)a.push(c.rep+" reported compliance");return a.join(" · ")}
+function nextTurn(s){if(s.outcome||s.phase!=="enemy")return false;s.round++;s.phase="player";s.added=false;s.mana.forEach(m=>m.state="ready");if(s.pending?.locked&&s.mana.length)s.mana[0].state="locked";s.board.forEach(c=>{c.used=false;c.stun=false});if(s.pending?.stunned&&s.board.length)s.board[0].stun=true;s.pending=null;draw(s,2);log(s,"Turn "+s.round+": mana refreshed. Two cards drawn.");return true}
+function description(c){if(c.wipe)return "Wipes out the Villain's resolve and armor. Costs no mana.";let a=[];if(c.breakArmor)a.push("Break all enemy armor");if(c.dmg)a.push(c.dmg+" damage"+(c.pierce?" (piercing)":""));if(c.guard)a.push("+"+c.guard+" guard");if(c.heal)a.push("−"+c.heal+" exposure");if(c.trust)a.push("+"+c.trust+" trust");if(c.mark)a.push("+"+c.mark+" insight");if(c.evidence)a.push("+"+c.evidence+" evidence");if(c.draw)a.push("draw "+c.draw);if(c.rep)a.push(c.rep+" reported compliance");return a.join(" · ")}
 for(const house of Object.values(H))Object.freeze(house);
 Object.freeze(H);for(const c of C)Object.freeze(c);Object.freeze(C);
 for(const v of V){for(const a of v.intents)Object.freeze(a);Object.freeze(v.intents);Object.freeze(v)}Object.freeze(V);
