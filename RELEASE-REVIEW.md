@@ -4,7 +4,7 @@ Decision: suitable for a static public release subject to verification of the ac
 
 ## Scope and architecture
 
-Browser-only game and assets. No runtime dependencies, server, authentication, forms, database, service worker, telemetry, network APIs, user uploads, third-party scripts or accounts. Local storage contains fictional game state and typed preferences. Save or score tampering is possible and has no externally trusted consequence. The public artifact is the docs/ directory only. Reviewers can reproduce the checks via npm run check and npm audit --ignore-scripts --json.
+Browser-only game and assets. No runtime dependencies, server, authentication, forms, database, service worker, telemetry, network APIs, user uploads, third-party scripts or accounts. Local storage contains fictional game state and typed preferences, including a boolean field-manual acknowledgement. Save or score tampering is possible and has no externally trusted consequence. The public artifact is the docs/ directory only. Reviewers can reproduce the checks via npm run check and npm audit --ignore-scripts --json.
 
 ## OWASP Top 10:2025 scope review
 
@@ -42,3 +42,7 @@ The organ loop was resampled from the private 48 kHz stereo master to 44.1 kHz/1
 ### Follow-up: branding and second-playthrough progression
 
 The release gate was rerun after replacing the header mark with the existing portfolio logo and adding two deliberate, exact allowlisted external credit anchors (new-tab, noopener/noreferrer). No policy relaxation, new dependencies, executable assets or network API changes were needed. The public game now contains 34 integrity-checked files. Added regressions check the bounded local progression across all 24 villain/difficulty combinations, reload/resume, legacy migration and malformed stored stage inputs. The existing 2,880 duel, 10,000 rarity-trial, hostile-save and SRI/CSP checks still pass. npm audit: 0 reported vulnerabilities. The static release manifest was regenerated for the updated game.
+
+### Follow-up: launch presentation and first-run field manual
+
+The entrance uses responsive live-text gold title typography, larger local creator credits, and the existing field manual automatically on the first visit until dismissed. A strictly typed local boolean records dismissal; opening or closing the manual does not advance the secret-card sequence. Chromium smoke tests verified first-load display, dismissal, reload, manual reopening, first-duel exclusion and second-duel guarantee. Responsive layout checked at 390px, 768px, 1280px and 1363px widths. No new runtime assets or dependencies; regenerated SRI and manifest and reran the release gate.

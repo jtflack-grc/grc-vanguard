@@ -91,7 +91,7 @@ No, we're not telling you where to find him. That's the point.
 
 About a year ago, we made some rather questionable GRC-themed trading cards. This time around, we wanted to turn them into an actual game.
 
-And here we are. Original cards. Evil bosses. A pipe organ. A cat. And because this is a GRC project, of course we ran an assurance review before releasing it.
+And here we are. Original cards. Evil bosses. A pipe organ. A cat.
 
 It's a bit ridiculous. It's meant to be. Have fun with it.
 
@@ -104,9 +104,4 @@ It's a bit ridiculous. It's meant to be. Have fun with it.
 
 ---
 
-### For the people who actually read the documentation
-
-- [Technical README](TECHNICAL-README.md) — deployment, architecture, controls, browser support and audio credits.
-- [Security policy](SECURITY.md) · [Release assurance review](RELEASE-REVIEW.md) · [Test harness](security-test.cjs)
-
-*This is an original independent fantasy game, not an actual GRC or FAIR calculation tool, and not affiliated with a commercial trading-card franchise. Please do not put real enterprise data into the game. Artwork and soundtrack use is subject to the rights described in the technical README.*
+*This is an original independent fantasy game, not an actual GRC or FAIR calculation tool, and not affiliated with a commercial trading-card franchise. Please do not put real enterprise data into the game. Artwork and soundtrack rights and credits are documented in the repository.*

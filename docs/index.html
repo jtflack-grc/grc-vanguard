@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; frame-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>GRC: Vanguard — The Governance Wars</title><meta name="description" content="Duel the villains of enterprise governance in an original tactical fantasy card game.">
-<link rel="stylesheet" href="style.css" integrity="sha384-z3rW7dBcbfK9AHh12uo0pjzjPujKblVtO+y5QytPEQMyWd/Rzs1HbRhlzH8GF8TB">
+<link rel="stylesheet" href="style.css" integrity="sha384-sG8egWWsAhQNP6wJHuhtrJSOk/G/wKWM11TOXSWev6XX3jNdaz0L2QVJc3/vmp8O">
 </head>
 <body>
 <audio id="battleMusic" loop preload="metadata"><source src="assets/vanguard-organ.flac" type="audio/flac"><source src="assets/vanguard-organ.mp3" type="audio/mpeg"></audio>
@@ -15,9 +15,10 @@
   <div class="top-center" id="topStatus">GRC: VANGUARD · THE GOVERNANCE WARS</div>
   <div class="top-nav"><button id="collection" class="navBtn">Collection</button><button id="rules" class="navBtn">Rules</button><button id="effects" class="navBtn" title="Toggle between lighter and full visual effects" aria-pressed="false">FX: Smooth</button><button id="sound" class="navBtn soundBtn" aria-pressed="true" aria-label="Sound on">♪ <span>Sound on</span></button><input id="volume" type="range" min="0" max="100" value="45" aria-label="Audio volume"></div>
 </header>
+<section class="lobbyTitle" aria-labelledby="gameTitle"><h1 id="gameTitle">GRC: VANGUARD</h1><p><span>THE GOVERNANCE WARS</span></p></section>
 <main id="app"></main><footer class="creatorCredit" aria-label="Creator credits"><span>Created by <strong>John Flack</strong></span><a href="https://jtflack-grc.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Portfolio</a><a href="https://www.linkedin.com/in/john-flack" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer><noscript><p>This game requires JavaScript. Enable it in a current browser to play.</p></noscript>
 <div id="fx" aria-live="polite"></div>
-<dialog id="rulesDialog"><div class="modalHeader"><h2>Field manual</h2><button class="navBtn" data-close="rulesDialog">Close</button></div>
+<dialog id="rulesDialog" aria-labelledby="rulesTitle"><div class="modalHeader"><h2 id="rulesTitle">Field manual</h2><button class="navBtn" data-close="rulesDialog" autofocus>Close</button></div>
 <h3>Win the duel</h3><p>Break the Villain's resolve before the end of Turn 6 (Turn 7 in Story mode). Story mode starts with lower exposure, higher trust, reduced enemy resolve, weaker attacks, four ready mana sources, and six guaranteed Attack cards. If actual exposure reaches 100 or organizational trust reaches zero, you lose. Every Villain shows its next attack, including special effects and weaknesses.</p>
 <h3>Tap mana, play cards</h3><p>Start with one mana source from each house (plus one matching the Villain’s weakness in Story mode; Bastion if there is no weakness). Add one new source of your choice each turn. Tap sources to charge mana; tap a charged source again to release its charge until spent. Tap All is a shortcut. A card's colored symbol costs one matching mana, and its + number costs that many additional mana of any color (first available charged source). Select a card and deploy it, or drag it onto the table. Newly deployed Vanguards and controls resolve immediately; activate them once per later turn for one matching mana.</p>
 <div class="rulesHouses"><section class="b"><h3>◈ Bastion</h3><p>Impact, guard, recovery</p></section><section class="o"><h3>✧ Oracle</h3><p>Insight, draw, precision</p></section><section class="t"><h3>✦ Tribunal</h3><p>Evidence, trust, assurance</p></section></div>
@@ -26,6 +27,6 @@
 <p class="muted">This is an original tactical game; exposure and compliance are fictional scores, not FAIR calculations. An original organ-led orchestral soundtrack accompanies the duel, and a separate brass fanfare celebrates victory. Villain turns show preparation, attack and the resolved effect before returning control. Smooth effects mode reduces background motion without removing combat animations. Sound can be disabled at any time.</p>
 </dialog>
 <dialog id="collectionDialog" class="collectionDialog"><div class="modalHeader"><div><span class="kicker">THE ARCHIVE</span><h2>Card collection</h2></div><button class="navBtn" data-close="collectionDialog">Close</button></div><div id="collectionFilters" class="filters"></div><div id="collectionGrid" class="collectionGrid"></div></dialog>
-<script src="engine.js" integrity="sha384-C5xec9CISBNrrxPYOdj6bK9YtEhKVLjq71J+4wDME089ZuJnLblTOLqRqD0QGTBt"></script><script src="app.js" integrity="sha384-1kxwbOymYtSUjZVhXhKhiPVyhOCd4DufodPrThujVq/UDSNvA+B4Y6ROFxRW860B"></script>
+<script src="engine.js" integrity="sha384-C5xec9CISBNrrxPYOdj6bK9YtEhKVLjq71J+4wDME089ZuJnLblTOLqRqD0QGTBt"></script><script src="app.js" integrity="sha384-bH9LY9pVzetMlc0BWtDRZm+YGY6PwJ3GOHP0PYmNra1JwNoWnRLEUC9JQvyEN1dl"></script>
 </body>
 </html>

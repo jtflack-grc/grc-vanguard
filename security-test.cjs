@@ -163,6 +163,14 @@ for(const f of ['app.js','engine.js','style.css']){
  assert(html.includes('="'+f+'" integrity="'+h+'"'),'stale/missing SRI '+f);
 }
 const js=fs.readFileSync(path.join(dist,'app.js'),'utf8')+'\n'+fs.readFileSync(path.join(dist,'engine.js'),'utf8');
+// First-run manual uses the existing typed preference and local dialogue;
+// a rules acknowledgement must not advance any playthrough stage.
+assert(html.includes('id="gameTitle">GRC: VANGUARD</h1>'));
+assert(html.includes('id="rulesDialog" aria-labelledby="rulesTitle"'));
+assert(html.includes('data-close="rulesDialog" autofocus'));
+assert(js.includes('rulesDialog.addEventListener("close",()=>put("grc-vanguard-rules-seen",true))'));
+assert(js.includes('if(!getBool("grc-vanguard-rules-seen",false))openDialog(rulesDialog)'));
+
 assert(!/\beval\s*\(|\bnew\s+Function\s*\(|\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bsendBeacon\s*\(|\bpostMessage\s*\(|\bserviceWorker\b|\bindexedDB\b|\bdocument\.cookie\b|\bimport\s*\(/.test(js));
 // Only two exact, static, user-activated external credit anchors are allowed.
 // These are not remote resources. They open with no opener/referrer; CSP
