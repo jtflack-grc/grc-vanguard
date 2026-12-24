@@ -151,11 +151,35 @@ const dist=path.join(__dirname,BASE),html=fs.readFileSync(path.join(dist,'index.
 const files=fs.readdirSync(dist,{withFileTypes:true});
 assert.deepEqual(files.map(f=>f.name).sort(),['.nojekyll','app.js','assets','engine.js','index.html','style.css'].sort());
 const assetNames=fs.readdirSync(path.join(dist,'assets')).sort();
-const expected=['armor-crack.mp3','black-cat.webp','cat-meow.mp3','cat-victory.mp3','cast.mp3','draw.mp3','encounter-hall.webp','guard.mp3','i-on-grc-logo.png','laugh-deep.mp3','laugh-iron.mp3','laugh-wraith.mp3','mana-refresh.mp3','play.mp3','sheet0.webp','sheet1.webp','sheet2.webp','sheet3.webp','sheet4.webp','strike.mp3','tap.mp3','vanguard-organ.flac','vanguard-organ.mp3','victory-hall.webp','victory-hit.mp3','victory.flac','victory.mp3','villain-impact.mp3','windup.mp3'].sort();
+const portraitAssets=G.V.map(v=>'adversary-'+v.id+'.webp');
+const fontHashes=Object.freeze({
+ 'Lora_400Regular.ttf':'7ed00e7c9cdf16ab7e2fd2361fe45d4f0b61263cd60aae398b27b7ee08108827',
+ 'Lora_400Regular_Italic.ttf':'be627e595184e8afe521f08da0607eee613f1997d423bc8dadc5798995581377',
+ 'Lora_700Bold.ttf':'7d74015e950c2fb66519c7295b8155621d22200ae2ca2a4c6b43ce3c490cac87',
+ 'Lora_700Bold_Italic.ttf':'152f87e71f5ddb60d5c57ecd9132807c947e65c42977193c9164e7c5a6690081',
+ 'Lora-OFL.txt':'1d9a970809ac804b582a6ce7f0ebc4e7fefcbfd7ff6299cad35ee656a21be716'
+});
+const expected=[...portraitAssets,...Object.keys(fontHashes),'armor-crack.mp3','black-cat.webp','cat-meow.mp3','cat-victory.mp3','cast.mp3','draw.mp3','encounter-hall.webp','guard.mp3','i-on-grc-logo.png','laugh-deep.mp3','laugh-iron.mp3','laugh-wraith.mp3','mana-refresh.mp3','play.mp3','sheet0.webp','sheet1.webp','sheet2.webp','sheet3.webp','sheet4.webp','strike.mp3','tap.mp3','vanguard-organ.flac','vanguard-organ.mp3','victory-hall.webp','victory-hit.mp3','victory.flac','victory.mp3','villain-impact.mp3','windup.mp3'].sort();
 assert.deepEqual(assetNames,expected,'unexpected asset');
 for(const file of files)assert(!file.isSymbolicLink());
-for(const name of assetNames){const p=path.join(dist,'assets',name);assert(fs.lstatSync(p).isFile()&&!fs.lstatSync(p).isSymbolicLink());const buf=fs.readFileSync(p);assert(buf.length<25*1024*1024);if(name.endsWith('.webp'))assert(buf.toString('ascii',0,4)==='RIFF'&&buf.toString('ascii',8,12)==='WEBP');else if(name.endsWith('.png'))assert(buf.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));else if(name.endsWith('.flac'))assert.equal(buf.toString('ascii',0,4),'fLaC');else assert(buf.toString('ascii',0,3)==='ID3'||(buf[0]===255&&(buf[1]&224)===224));}
-const csp=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1];assert(csp);for(const term of ["default-src 'none'","script-src 'self'","style-src 'self'","connect-src 'none'","object-src 'none'","base-uri 'none'","form-action 'none'","worker-src 'none'","frame-src 'none'"])assert(csp.includes(term));assert(!/unsafe-inline|unsafe-eval|https?:|\*/.test(csp));
+function webpSize(b){
+ let pos=12;
+ while(pos+8<=b.length){
+  const tag=b.toString('ascii',pos,pos+4),len=b.readUInt32LE(pos+4),start=pos+8;
+  assert(start+len<=b.length,'mis-sized WebP chunk');
+  if(tag==='VP8X'&&len>=10)return [b.readUIntLE(start+4,3)+1,b.readUIntLE(start+7,3)+1];
+  if(tag==='VP8 '&&len>=10){assert(b.subarray(start+3,start+6).equals(Buffer.from([157,1,42])));return [b.readUInt16LE(start+6)&0x3fff,b.readUInt16LE(start+8)&0x3fff]}
+  if(tag==='VP8L'&&len>=5){assert.equal(b[start],47);const bits=b.readUInt32LE(start+1);return [(bits&0x3fff)+1,((bits>>>14)&0x3fff)+1]}
+  pos=start+len+(len%2);
+ }
+ throw Error('WebP size not found');
+}
+for(const name of assetNames){const p=path.join(dist,'assets',name);assert(fs.lstatSync(p).isFile()&&!fs.lstatSync(p).isSymbolicLink());const buf=fs.readFileSync(p);assert(buf.length<25*1024*1024);if(own(fontHashes,name)){
+ assert.equal(crypto.createHash('sha256').update(buf).digest('hex'),fontHashes[name],'Unexpected font/licence bytes '+name);
+ if(name.endsWith('.ttf'))assert.equal(buf.readUInt32BE(0),0x00010000);
+ else assert(buf.toString('utf8').includes('SIL OPEN FONT LICENSE Version 1.1'));
+}else if(name.endsWith('.webp')){assert(buf.toString('ascii',0,4)==='RIFF'&&buf.toString('ascii',8,12)==='WEBP');if(portraitAssets.includes(name)){const [w,h]=webpSize(buf);assert(w===h&&w>=1024&&w<=4096,'portrait resolution '+name)}}else if(name.endsWith('.png'))assert(buf.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));else if(name.endsWith('.flac'))assert.equal(buf.toString('ascii',0,4),'fLaC');else assert(buf.toString('ascii',0,3)==='ID3'||(buf[0]===255&&(buf[1]&224)===224));}
+const csp=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1];assert(csp);for(const term of ["default-src 'none'","script-src 'self'","style-src 'self'","img-src 'self'","font-src 'self'","connect-src 'none'","object-src 'none'","base-uri 'none'","form-action 'none'","worker-src 'none'","frame-src 'none'"])assert(csp.includes(term));assert(!/unsafe-inline|unsafe-eval|https?:|\*/.test(csp));
 assert(!/<(?:iframe|object|embed|form|base)\b|\son\w+\s*=|\sstyle\s*=/i.test(html));
 assert(html.includes('name="referrer" content="no-referrer"'));
 for(const f of ['app.js','engine.js','style.css']){
@@ -185,6 +209,8 @@ assert.deepEqual(seenCredits.sort(),creditLinks.slice().sort());
 assert(!/https?:\/\/|\/\/cdn\.|@import\s/i.test(creditStripped+js+css));
 for(const m of html.matchAll(/\b(src|href)="([^"]+)"/g)){if(m[1]==='href'&&creditLinks.includes(m[2]))continue;assert(fs.existsSync(path.join(dist,m[2])),'missing '+m[2]);}
 for(const m of css.matchAll(/url\(["']?([^)"']+)["']?\)/g))assert(fs.existsSync(path.join(dist,m[1])),'missing CSS '+m[1]);
+for(const v of G.V)assert(css.includes('.stagePortrait.sheet-'+Math.floor(v.art/6)+'.cell-'+(v.art%6)+'{background-image:url("assets/adversary-'+v.id+'.webp"),var(--sheet)}'),'missing individual portrait '+v.id);
+
 for(const m of js.matchAll(/"assets\/([^"]+\.mp3)"/g))assert(assetNames.includes(m[1]),'missing SFX '+m[1]);
 const pkg=JSON.parse(fs.readFileSync(path.join(__dirname,'package.json'))),lock=JSON.parse(fs.readFileSync(path.join(__dirname,'package-lock.json')));
 assert.equal(pkg.private,true);for(const k of ['dependencies','devDependencies','peerDependencies','optionalDependencies'])assert.equal(Object.keys(pkg[k]||{}).length,0);

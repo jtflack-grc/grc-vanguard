@@ -12,7 +12,7 @@ Use dist instead of docs in the private checkout.
 
 For GitHub Pages, create a dedicated repository, review the files, and publish main /docs via repository Settings > Pages > Deploy from a branch. Enable Enforce HTTPS. Do not upload any workspace, source history, tokens, raw generation files, or real work data. The game is intended to be publicly accessible when Pages is enabled; private repositories do not necessarily mean a private Pages site.
 
-The generated artwork and audio are included as game assets. No public reuse licence has been selected by the owner. Select a licence and review asset rights before offering any redistribution rights.
+The generated artwork and audio are included as game assets. The encounter selector uses eight separately generated high-resolution adversary illustrations, while the cards and battle view retain their original compact atlases. Lora is bundled as unmodified local TrueType fonts under the SIL Open Font License 1.1; the notice and full license accompany the fonts in assets/Lora-OFL.txt. No network font service is used. No public reuse licence has been selected by the owner. Select a licence and review asset rights before offering any redistribution rights.
 
 ## Release checks
 

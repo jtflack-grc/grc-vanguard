@@ -407,3 +407,29 @@ body[data-view="lobby"] .encounterLayout{min-height:0;flex:1}
  .stageActions .enterDuel{min-height:48px;padding-block:10px}
  .stageActions .resumeDuel{margin-top:8px;padding-block:8px}
 }
+
+/* Original Lora font files, bundled with their SIL OFL notice. No remote
+   font service, scripts, or runtime connection required. */
+@font-face{font-family:Lora;src:url("assets/Lora_400Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Lora;src:url("assets/Lora_700Bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:Lora;src:url("assets/Lora_400Regular_Italic.ttf") format("truetype");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:Lora;src:url("assets/Lora_700Bold_Italic.ttf") format("truetype");font-style:italic;font-weight:700;font-display:swap}
+:root{--serif:Lora,Georgia,"Times New Roman",serif;font-family:var(--serif)}
+/* Keep very small tactical telemetry legible; the field manual, card
+   names, powers, prose, and primary controls use the bookish typeface. */
+.top-nav,.top-center,.cardTop,.typeLabel,.cardStats,.attackTag,.stateRibbon,.hudMeter,.manaCounts,.manaSource,.phase,.tableLine,.stageThreat,.stageStats span,.modeLabel,.encounterName small,.creatorCredit{font-family:var(--sans)}
+.stageFlavor{font-family:var(--serif)}
+#rulesDialog p,#rulesDialog li{font-family:var(--serif);font-size:15px;line-height:1.6}
+.cardAbility,.inspectBody p,.archiveCard p{font-family:var(--serif)}
+/* Only the chosen entrance portrait loads at high resolution. The old
+   atlas is retained beneath it as the instant, low-resolution fallback.
+   Card, rail and battle artwork continue using the original atlases. */
+.art.stagePortrait{background-size:cover,300% 200%;background-position:center,var(--x) var(--y);background-repeat:no-repeat}
+.stagePortrait.sheet-3.cell-3{background-image:url("assets/adversary-djinn.webp"),var(--sheet)}
+.stagePortrait.sheet-3.cell-4{background-image:url("assets/adversary-banshee.webp"),var(--sheet)}
+.stagePortrait.sheet-3.cell-5{background-image:url("assets/adversary-mimic.webp"),var(--sheet)}
+.stagePortrait.sheet-4.cell-0{background-image:url("assets/adversary-automaton.webp"),var(--sheet)}
+.stagePortrait.sheet-4.cell-1{background-image:url("assets/adversary-malboro.webp"),var(--sheet)}
+.stagePortrait.sheet-4.cell-2{background-image:url("assets/adversary-override.webp"),var(--sheet)}
+.stagePortrait.sheet-4.cell-3{background-image:url("assets/adversary-outage.webp"),var(--sheet)}
+.stagePortrait.sheet-4.cell-4{background-image:url("assets/adversary-singularity.webp"),var(--sheet)}

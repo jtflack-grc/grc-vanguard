@@ -46,3 +46,7 @@ The release gate was rerun after replacing the header mark with the existing por
 ### Follow-up: launch presentation and first-run field manual
 
 The entrance uses responsive live-text gold title typography, larger local creator credits, and the existing field manual automatically on the first visit until dismissed. A strictly typed local boolean records dismissal; opening or closing the manual does not advance the secret-card sequence. Chromium smoke tests verified first-load display, dismissal, reload, manual reopening, first-duel exclusion and second-duel guarantee. Responsive layout checked at 390px, 768px, 1280px and 1363px widths. No new runtime assets or dependencies; regenerated SRI and manifest and reran the release gate.
+
+### Follow-up: high-resolution encounter art and local typography
+
+All eight 512 × 512 atlas crops used for the large encounter preview have been supplemented with independently generated native 1254 × 1254 high-quality WebP portraits; the original atlases remain the fallback and are unchanged for cards/battle. The selector loads only the chosen large portrait. Four unmodified Lora TrueType faces and their SIL OFL 1.1 notice are bundled locally. Exact font hashes, WebP signatures and square portrait dimensions, the eight selector mappings, image/font CSP directives, asset references and the 47-file SHA-256 manifest are enforced by the release gate. No new npm dependencies or remote resource requests; audio, engine, save schema, and secret-card scheduling are unchanged.
