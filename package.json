@@ -1,0 +1,17 @@
+{
+  "name": "grc-vanguard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependency-free GRC: Vanguard static game; Node is only used to run release checks.",
+  "scripts": {
+    "test": "node test.cjs && node security-test.cjs",
+    "check": "node scripts/check-syntax.cjs && npm test",
+    "audit:dependencies": "npm audit --omit=dev --ignore-scripts --json",
+    "integrity:refresh": "node scripts/refresh-integrity.cjs",
+    "qa:prepare": "node scripts/prepare-browser-qa.cjs",
+    "qa:clean": "node scripts/prepare-browser-qa.cjs --clean"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; frame-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>GRC: Vanguard — The Governance Wars</title><meta name="description" content="Duel the villains of enterprise governance in an original tactical fantasy card game.">
+<link rel="stylesheet" href="style.css" integrity="sha384-0t8FnqANCYqCqVVlcNz5qOFcoe1ArojLuYo5cxAplyyjHrimtnetN/haQDaNdaRH">
+</head>
+<body>
+<audio id="battleMusic" loop preload="metadata"><source src="assets/vanguard-organ.flac" type="audio/flac"><source src="assets/vanguard-organ.mp3" type="audio/mpeg"></audio>
+<audio id="victoryMusic" preload="metadata"><source src="assets/victory.flac" type="audio/flac"><source src="assets/victory.mp3" type="audio/mpeg"></audio>
+<header class="topbar">
+  <button class="brand" id="home" aria-label="Return to encounter selection"><span class="brandSigil">◇</span><span><small>i on GRC</small><strong>GRC<span>:</span> VANGUARD</strong></span></button>
+  <div class="top-center" id="topStatus">THE GOVERNANCE WARS</div>
+  <div class="top-nav"><button id="collection" class="navBtn">Collection</button><button id="rules" class="navBtn">Rules</button><button id="effects" class="navBtn" title="Toggle between lighter and full visual effects" aria-pressed="false">FX: Smooth</button><button id="sound" class="navBtn soundBtn" aria-pressed="true" aria-label="Sound on">♪ <span>Sound on</span></button><input id="volume" type="range" min="0" max="100" value="45" aria-label="Audio volume"></div>
+</header>
+<main id="app"></main><noscript><p>This game requires JavaScript. Enable it in a current browser to play.</p></noscript>
+<div id="fx" aria-live="polite"></div>
+<dialog id="rulesDialog"><div class="modalHeader"><h2>Field manual</h2><button class="navBtn" data-close="rulesDialog">Close</button></div>
+<h3>Win the duel</h3><p>Break the Villain's resolve before the end of Turn 6 (Turn 7 in Story mode). Story mode starts with lower exposure, higher trust, reduced enemy resolve, weaker attacks, four ready mana sources, and six guaranteed Attack cards. If actual exposure reaches 100 or organizational trust reaches zero, you lose. Every Villain shows its next attack, including special effects and weaknesses.</p>
+<h3>Tap mana, play cards</h3><p>Start with one mana source from each house (plus one matching the Villain’s weakness in Story mode; Bastion if there is no weakness). Add one new source of your choice each turn. Tap sources to charge mana; tap a charged source again to release its charge until spent. Tap All is a shortcut. A card's colored symbol costs one matching mana, and its + number costs that many additional mana of any color (first available charged source). Select a card and deploy it, or drag it onto the table. Newly deployed Vanguards and controls resolve immediately; activate them once per later turn for one matching mana.</p>
+<div class="rulesHouses"><section class="b"><h3>◈ Bastion</h3><p>Impact, guard, recovery</p></section><section class="o"><h3>✧ Oracle</h3><p>Insight, draw, precision</p></section><section class="t"><h3>✦ Tribunal</h3><p>Evidence, trust, assurance</p></section></div>
+<h3>Attacking the Villain</h3><p>Look for cards marked <b>⚔ ATTACK</b>. These deal damage directly to resolve. Select one to see projected damage, then press Attack. A deployed attack card can strike again on later turns for one mana. Piercing attacks bypass armor.</p>
+<h3>Counterplay</h3><ul><li><b>Guard</b> absorbs the next exposure attack; leftover guard expires afterward.</li><li><b>Insight</b> (max 3) adds 2 damage per stack to the next damaging action, then is consumed.</li><li><b>Evidence</b> (max 4) counters a special enemy effect such as illusion, mana lock or stun. It does not cancel ordinary damage.</li><li><b>Armor</b> on the Villain absorbs damage unless an attack pierces or breaks it.</li><li>A damaging card of the Villain's weak house deals one extra damage. At 30% resolve the Villain becomes enraged and inflicts more exposure.</li><li>A locked mana source cannot be tapped for that turn. The leftmost deployed card is the target of stun unless Evidence prevents it.</li></ul>
+<p class="muted">This is an original tactical game; exposure and compliance are fictional scores, not FAIR calculations. An original organ-led orchestral soundtrack accompanies the duel, and a separate brass fanfare celebrates victory. Villain turns show preparation, attack and the resolved effect before returning control. Smooth effects mode reduces background motion without removing combat animations. Sound can be disabled at any time.</p>
+</dialog>
+<dialog id="collectionDialog" class="collectionDialog"><div class="modalHeader"><div><span class="kicker">THE ARCHIVE</span><h2>Card collection</h2></div><button class="navBtn" data-close="collectionDialog">Close</button></div><div id="collectionFilters" class="filters"></div><div id="collectionGrid" class="collectionGrid"></div></dialog>
+<script src="engine.js" integrity="sha384-Suf0sot3ua0QVOQvFrXS0tFy4uG6ZgqkqNZD+pKblVX3NBsde0Tjf4UpUvYKIUYm"></script><script src="app.js" integrity="sha384-gY3OUTCRL6LaeQfdPB5o61K8RACWWQ6QjrhyuEWdsp3LOvK3OhJWbL7lwqaKOUYe"></script>
+</body>
+</html>

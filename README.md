@@ -46,3 +46,5 @@ Two cat recordings by George Miquilena (17 July 2012), made available under CC0 
 - [Maullido de gata hembra joven](https://commons.wikimedia.org/wiki/File:Maullido_de_gata_hembra_joven.ogg)
 - [Maullido de gata hembra](https://commons.wikimedia.org/wiki/File:Maullido_de_gata_hembra.ogg)
 - [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+
+The Pages organ loop is CD-quality 44.1 kHz, 16-bit stereo FLAC, resampled from the 48 kHz private master to meet the delivery transport limit. It retains the complete cue and loop timing; the original lossless master remains in the private site. The existing 320 kbps MP3 fallback and victory soundtrack are unchanged.

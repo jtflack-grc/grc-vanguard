@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..'),source=fs.existsSync(path.join(root,'dist','engine.js'))?'dist':'docs';
+if(process.argv.length!==3)throw Error('Usage: node scripts/export-pages.cjs /path/to/new-directory');
+const dest=path.resolve(process.argv[2]);if(fs.existsSync(dest))throw Error('Choose a new export directory; refusing overwrite');
+const check=(cwd)=>{for(const file of ['scripts/check-syntax.cjs','test.cjs','security-test.cjs'])execFileSync(process.execPath,[path.join(cwd,file)],{cwd,stdio:'inherit'})};
+check(root);fs.mkdirSync(dest,{recursive:true});
+for(const f of ['.gitignore','README.md','SECURITY.md','RELEASE-REVIEW.md','package.json','package-lock.json','test.cjs','security-test.cjs','release-manifest.sha256','scripts','qa'])fs.cpSync(path.join(root,f),path.join(dest,f),{recursive:true});
+fs.cpSync(path.join(root,source),path.join(dest,'docs'),{recursive:true});
+check(dest);
+console.log('Sanitized GitHub Pages repository tree created at '+dest+' (only docs/ is published). No GitHub changes made.');
