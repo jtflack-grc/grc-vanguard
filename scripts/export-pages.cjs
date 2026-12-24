@@ -6,6 +6,7 @@ const dest=path.resolve(process.argv[2]);if(fs.existsSync(dest))throw Error('Cho
 const check=(cwd)=>{for(const file of ['scripts/check-syntax.cjs','test.cjs','security-test.cjs'])execFileSync(process.execPath,[path.join(cwd,file)],{cwd,stdio:'inherit'})};
 check(root);fs.mkdirSync(dest,{recursive:true});
 for(const f of ['.gitignore','README.md','SECURITY.md','RELEASE-REVIEW.md','package.json','package-lock.json','test.cjs','security-test.cjs','release-manifest.sha256','scripts','qa'])fs.cpSync(path.join(root,f),path.join(dest,f),{recursive:true});
+for(const f of ['TECHNICAL-README.md','media'])if(fs.existsSync(path.join(root,f)))fs.cpSync(path.join(root,f),path.join(dest,f),{recursive:true});
 fs.cpSync(path.join(root,source),path.join(dest,'docs'),{recursive:true});
 check(dest);
 console.log('Sanitized GitHub Pages repository tree created at '+dest+' (only docs/ is published). No GitHub changes made.');

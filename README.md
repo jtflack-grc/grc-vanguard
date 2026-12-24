@@ -1,50 +1,112 @@
-# GRC: Vanguard — The Governance Wars
+<p align="center">
+  <a href="https://jtflack-grc.github.io/grc-vanguard/">
+    <img src="media/vanguard-key-art.webp" alt="GRC: Vanguard — The Governance Wars. Three champions face the Compliance Djinn in a ruined citadel." width="100%">
+  </a>
+</p>
 
-An original browser-local tactical fantasy card game about governance, risk, and assurance. Eight Villains, three houses, and three difficulty modes. The numbers are fictional game mechanics, not FAIR calculations, advice, or enterprise records.
+<p align="center">
+  <img src="media/chief-feline-officer.gif" alt="A tiny animated black cat, the self-appointed Chief Feline Officer." width="112">
+  <br>
+  <em>Approved by the Chief Feline Officer. He didn't read the documentation.</em>
+</p>
 
-## Play / deploy
+<h2 align="center"><a href="https://jtflack-grc.github.io/grc-vanguard/">▶ PLAY GRC: VANGUARD — FREE</a></h2>
 
-No build, npm install, API keys, backend, analytics, or external dependencies are needed. The private Sites checkout serves the **dist/** directory. A clean GitHub Pages export serves **docs/** instead. The HTML uses only relative paths; the export does not contain the original hosting manifest or repository history.
+<p align="center"><strong>Single-player · Tactical card battles · Browser game</strong><br>21 standard cards · 8 bosses · 3 houses · 3 difficulty modes · 1 highly questionable cat</p>
 
-For local play, serve the publish folder over HTTP on loopback, for example:
-    python -m http.server 8080 --bind 127.0.0.1 --directory docs
-Use dist instead of docs in the private checkout.
+---
 
-For GitHub Pages, create a dedicated repository, review the files, and publish main /docs via repository Settings > Pages > Deploy from a branch. Enable Enforce HTTPS. Do not upload any workspace, source history, tokens, raw generation files, or real work data. The game is intended to be publicly accessible when Pages is enabled; private repositories do not necessarily mean a private Pages site.
+## About the game
 
-The generated artwork and audio are included as game assets. No public reuse licence has been selected by the owner. Select a licence and review asset rights before offering any redistribution rights.
+**The risk register is on fire. The dashboard is green. And it's Friday.**
 
-## Release checks
+Welcome to *GRC: Vanguard — The Governance Wars*, a dark fantasy tactical card game in which the forces of governance, risk and compliance are finally allowed to do what they have wanted to do for years: fight back.
 
-Run these with a maintained Node.js version; no third-party npm packages are needed:
-    npm run check
-    npm audit --ignore-scripts --json
+Take on the monsters of the enterprise. Tap mana, deploy champions, wield evidence, break through enemy defenses and try to keep actual exposure under control. Because it turns out a green dashboard isn't the same thing as winning.
 
-The checks enforce zero dependencies, test the engine and hostile saves, inspect CSP/SRI and local resource references, and verify every shipped file against release-manifest.sha256. Do not blindly refresh integrity values to suppress a failure. Review every intentional file change first, then run:
-    npm run integrity:refresh
-    npm run check
+<p align="center"><img src="docs/assets/encounter-hall.webp" alt="The storm-darkened ruins of the Vanguard's citadel, actual game background artwork." width="100%"></p>
 
-For browser QA, run:
-    npm run qa:prepare
-    python -m http.server 8080 --bind 127.0.0.1 --directory .qa-preview
+### Build your council
 
-Open http://127.0.0.1:8080/__audit/qa.html. These are intentionally hostile, local-only test fixtures with marker payloads; **never publish .qa-preview**. The phone viewport should safely resume the canonical save; the invalid tablet save should not show Resume; the CSP/SRI fixture should block both marker scripts. Use the battle log to confirm the marker remains literal text. Run npm run qa:clean when finished.
+| House | How you fight |
+| :--- | :--- |
+| 🟢 **Bastion** | Engineering, resilience and recovery. Repair what broke, reinforce the boundary and actually implement the control. |
+| 🔵 **Oracle** | Risk, insight and foresight. Measure the uncertainty, question the assumptions and find the dependency everybody forgot. |
+| 🟡 **Tribunal** | Assurance, evidence and accountability. Test the claim, challenge the waiver and make someone produce the receipts. |
 
-For controls and mechanics, see the in-game Rules and Collection.
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/sheet0.webp" alt="Bastion card artwork: the Architect, Enforcer, Custodian and engineering controls."></td>
+    <td width="50%"><img src="docs/assets/sheet2.webp" alt="Original Vanguard card illustrations depicting risk and assurance champions and artifacts."></td>
+  </tr>
+</table>
 
-## Browser support
+## The things you're going to fight
 
-Designed for current Chromium-family browsers, Firefox, Safari and mobile equivalents using standard JavaScript, CSS and HTML audio. Desktop Chromium and simulated 390 px / 768 px layouts were tested; actual Safari, Firefox, iOS and Android hardware remain release smoke-test targets. Lossless FLAC is preferred; MP3 is the fallback. Reduced-motion preference and Smooth FX mode are supported. Older non-evergreen browsers, browser-level media restrictions and device-specific audio processing are not guaranteed.
+There are eight increasingly unpleasant manifestations of enterprise dysfunction waiting for you.
 
-## Privacy
+- **The Compliance Djinn** — everything is green. Everything is fine. Stop asking questions.
+- **The Vendor Banshee** — the third party has a fourth party. The fourth party has a fifth party. Good luck.
+- **The Evidence Mimic** — a screenshot of a screenshot of a screenshot is not an attestation.
+- **The Legacy Revenant** — nobody knows how it works, but it has been in production since 1997.
+- **The Exception Wraith** — the temporary exception from 2014 has entered its final form.
+- **The Executive Override** — your finding has been closed by someone who did not read it.
+- **The Friday Release** — what could possibly go wrong?
+- **The Uncontrolled Enterprise** — all of the above, with a steering committee.
 
-Only game progress and audio/FX preferences are stored in browser local storage; the game itself has no authentication, tracking, uploads, cookies, or network APIs. The host can log routine HTTP requests, including visitor IP addresses. Never use real enterprise, personal or regulated data in this game. Scores and saves are not authoritative: users may edit their own client state; no server-side ranking or prizes are supported.
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/sheet3.webp" alt="Actual card artwork featuring the Compliance Djinn, Vendor Banshee, Evidence Mimic and Tribunal controls."></td>
+    <td width="50%"><img src="docs/assets/sheet4.webp" alt="Actual card artwork featuring the remaining enterprise villains and the Council arena."></td>
+  </tr>
+</table>
 
-## Audio credits
+## Pick your pain
 
-Two cat recordings by George Miquilena (17 July 2012), made available under CC0 1.0 Universal, are included as local MP3 transcodes with source metadata removed:
-- [Maullido de gata hembra joven](https://commons.wikimedia.org/wiki/File:Maullido_de_gata_hembra_joven.ogg)
-- [Maullido de gata hembra](https://commons.wikimedia.org/wiki/File:Maullido_de_gata_hembra.ogg)
-- [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- **Story:** You are here for the spectacle. We respect that.
+- **Standard:** A tactical duel with meaningful choices. Choose your mana and attacks carefully.
+- **Veteran:** You've survived a real change advisory board. Prove it.
 
-The Pages organ loop is CD-quality 44.1 kHz, 16-bit stereo FLAC, resampled from the 48 kHz private master to meet the delivery transport limit. It retains the complete cue and loop timing; the original lossless master remains in the private site. The existing 320 kbps MP3 fallback and victory soundtrack are unchanged.
+Hand-drawn-style fantasy artwork, animated card plays and enemy attacks, a dramatic organ-led soundtrack, triumphant victory music, and Villains who laugh at you. Turn on the sound. It's half the fun.
+
+## A note about the cat
+
+<img align="right" src="docs/assets/black-cat.webp" alt="The mysterious amber-eyed black cat from FAIRly Decomposed, guarding a broken seal." width="230">
+
+The black cat from *FAIRly Decomposed* has apparently wandered into the game.
+
+He belongs to no House. He is not listed in the normal card archive. He has not submitted a change request, accepted the risk or provided evidence of his qualifications.
+
+He is, frankly, a governance nightmare.
+
+**If he turns up in your hand, I strongly recommend finding out what he does.**
+
+No, we're not telling you where to find him. That's the point.
+
+<br clear="all">
+
+---
+
+## From the developer
+
+About a year ago, we made some rather questionable GRC-themed trading cards. On Christmas Eve 2026, with a quiet workday and a few spare AI cycles, I thought: why not make them into an actual game?
+
+Several hours later, here we are. Original cards. Evil bosses. A pipe organ. A cat. And because this is a GRC project, of course we ran an assurance review before releasing it.
+
+It's a bit ridiculous. It's meant to be. Have fun with it.
+
+— **John Flack, I on GRC**
+
+<p align="center"><img src="docs/assets/victory-hall.webp" alt="The Council's triumphant golden hall, actual victory background artwork." width="100%"></p>
+
+<h2 align="center"><a href="https://jtflack-grc.github.io/grc-vanguard/">▶ ENTER THE GOVERNANCE WARS</a></h2>
+<p align="center">No account. No install. No microtransactions. No mandatory awareness training.</p>
+
+---
+
+### For the people who actually read the documentation
+
+- [Technical README](TECHNICAL-README.md) — deployment, architecture, controls, browser support and audio credits.
+- [Security policy](SECURITY.md) · [Release assurance review](RELEASE-REVIEW.md) · [Test harness](security-test.cjs)
+
+*This is an original independent fantasy game, not an actual GRC or FAIR calculation tool, and not affiliated with a commercial trading-card franchise. Please do not put real enterprise data into the game. Artwork and soundtrack use is subject to the rights described in the technical README.*

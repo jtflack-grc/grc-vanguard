@@ -33,7 +33,7 @@ Browser-only game and assets. No runtime dependencies, server, authentication, f
 
 ## Residual limits and release operations
 
-No guarantee against all CVEs: the host, browser, codec/OS and build machine remain external dependencies. This was targeted manual and automated testing, not a ZAP, Semgrep, Trivy, Gitleaks or full external network pentest. Firefox, Safari, Android and iOS need real-browser/device smoke tests. Meta CSP cannot set frame-ancestors; verify HTTP-level security controls on the final host where configurable. GitHub Pages host may log normal access data. Protect the repository with MFA, review changes and enable platform scanning where available. No licence for general redistribution has been selected by owner; see README audio credits. 
+No guarantee against all CVEs: the host, browser, codec/OS and build machine remain external dependencies. This was targeted manual and automated testing, not a ZAP, Semgrep, Trivy, Gitleaks or full external network pentest. Firefox, Safari, Android and iOS need real-browser/device smoke tests. Meta CSP cannot set frame-ancestors; verify HTTP-level security controls on the final host where configurable. GitHub Pages host may log normal access data. Protect the repository with MFA, review changes and enable platform scanning where available. No licence for general redistribution has been selected by owner; see [technical README audio credits](TECHNICAL-README.md#audio-credits). 
 
 ### Pages-specific asset check
 

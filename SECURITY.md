@@ -18,4 +18,4 @@ Do not post exploit details, secret material, or user/browser data publicly. If 
 
 ## Before updating
 
-Run the release checks and local QA fixtures in README, review asset hashes and dependency count, and verify that no unreviewed script or resource was introduced. Use a dedicated repository, MFA, least privilege, and protected branch/review rules if available. Do not deploy from an unreviewed pull request. Enable GitHub secret scanning/push protection and dependency alerts where available; monitor host advisories.
+Run the release checks and local QA fixtures in [TECHNICAL-README.md](TECHNICAL-README.md), review asset hashes and dependency count, and verify that no unreviewed script or resource was introduced. Use a dedicated repository, MFA, least privilege, and protected branch/review rules if available. Do not deploy from an unreviewed pull request. Enable GitHub secret scanning/push protection and dependency alerts where available; monitor host advisories.
