@@ -73,7 +73,7 @@ We've got fantasy art, animated battles, a pipe organ, a brass victory fanfare a
 
 <img align="right" src="docs/assets/black-cat.webp" alt="The mysterious amber-eyed black cat from FAIRly Decomposed, guarding a broken seal." width="230">
 
-The black cat from *FAIRly Decomposed* has apparently wandered into the game.
+The black cat from *FAIRly Decomposed* has wandered into the game.
 
 He doesn't belong to any House, and you won't find him in the card archive. He hasn't submitted a change request, accepted the risk or provided any evidence of his qualifications.
 
@@ -89,7 +89,7 @@ No, we're not telling you where to find him. That's the point.
 
 ## From the developer
 
-About a year ago, we made some rather questionable GRC-themed trading cards. We figured it'd be fun to see if we could turn them into an actual game.
+About a year ago, I made some GRC-themed trading cards . . . I thought it might be fun to finally turn these into an actual game.
 
 Somehow, that led to evil bosses, a pipe organ and a cat.
 
