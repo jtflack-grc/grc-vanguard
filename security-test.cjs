@@ -183,8 +183,10 @@ const csp=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/i)?
 assert(!/<(?:iframe|object|embed|form|base)\b|\son\w+\s*=|\sstyle\s*=/i.test(html));
 assert(html.includes('name="referrer" content="no-referrer"'));
 for(const f of ['app.js','engine.js','style.css']){
- const h='sha384-'+crypto.createHash('sha384').update(fs.readFileSync(path.join(dist,f))).digest('base64');
- assert(html.includes('="'+f+'" integrity="'+h+'"'),'stale/missing SRI '+f);
+ const data=fs.readFileSync(path.join(dist,f));
+ const h='sha384-'+crypto.createHash('sha384').update(data).digest('base64');
+ const revision=crypto.createHash('sha256').update(data).digest('hex').slice(0,16);
+ assert(html.includes('="'+f+'?v='+revision+'" integrity="'+h+'"'),'stale/missing SRI or cache revision '+f);
 }
 const js=fs.readFileSync(path.join(dist,'app.js'),'utf8')+'\n'+fs.readFileSync(path.join(dist,'engine.js'),'utf8');
 // First-run manual uses the existing typed preference and local dialogue;
@@ -207,7 +209,7 @@ const seenCredits=[];let creditStripped=html.replace(/<a\b[^>]*>/gi,tag=>{
 });
 assert.deepEqual(seenCredits.sort(),creditLinks.slice().sort());
 assert(!/https?:\/\/|\/\/cdn\.|@import\s/i.test(creditStripped+js+css));
-for(const m of html.matchAll(/\b(src|href)="([^"]+)"/g)){if(m[1]==='href'&&creditLinks.includes(m[2]))continue;assert(fs.existsSync(path.join(dist,m[2])),'missing '+m[2]);}
+for(const m of html.matchAll(/\b(src|href)="([^"]+)"/g)){if(m[1]==='href'&&creditLinks.includes(m[2]))continue;const resource=m[2].replace(/^(app\.js|engine\.js|style\.css)\?v=[0-9a-f]{16}$/,'$1');assert(fs.existsSync(path.join(dist,resource)),'missing '+m[2]);}
 for(const m of css.matchAll(/url\(["']?([^)"']+)["']?\)/g))assert(fs.existsSync(path.join(dist,m[1])),'missing CSS '+m[1]);
 for(const v of G.V)assert(css.includes('.stagePortrait.sheet-'+Math.floor(v.art/6)+'.cell-'+(v.art%6)+'{background-image:url("assets/adversary-'+v.id+'.webp"),var(--sheet)}'),'missing individual portrait '+v.id);
 
