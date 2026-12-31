@@ -1,0 +1,103 @@
+/* Six-realm campaign: locally rendered art, no external requests. */
+.world-title-acts{grid-template-columns:repeat(6,minmax(0,1fr))}
+.world-title-acts > div{min-width:0}
+.world-campaign.act-0{--realm:url("assets/world-region-0.webp")}
+.world-campaign.act-1{--realm:url("assets/world-region-1.webp")}
+.world-campaign.act-2{--realm:url("assets/world-region-2.webp")}
+.world-campaign.act-3{--realm:url("assets/world-region-3.webp")}
+.world-campaign.act-4{--realm:url("assets/world-region-4.webp")}
+.world-campaign.act-5{--realm:url("assets/world-region-5.webp")}
+.world-campaign .arena-landscape,.world-campaign .act-intro-art,.world-campaign .complete-art{background-image:linear-gradient(0deg,#08090ed9,#0a0c171c 65%),var(--realm)!important;background-size:cover;background-position:center}
+.world-campaign .act-progress{grid-template-columns:repeat(3,minmax(0,1fr))}
+.six-map{background-image:linear-gradient(0deg,#060911aa,#080b1255),url("assets/world-map-six.webp")!important;min-height:280px}
+.six-map .map-nodes{display:grid;position:relative;inset:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:22px}
+.six-map .map-node{position:relative;inset:auto;transform:none;min-width:0;min-height:75px;background:#121417d9;border:1px solid #ac8a4b60;padding:10px;border-radius:6px}
+.six-map .map-node.current{border-color:#efd494;box-shadow:0 0 18px #fbdc9170}
+.realm-hub{position:relative;isolation:isolate;min-height:225px;display:flex;align-items:end;overflow:hidden;border:1px solid #9d8158;border-radius:6px;margin:14px 0 18px;background:#0e151d}
+.realm-hub img{position:absolute;z-index:-2;width:100%;height:100%;object-fit:cover;inset:0;filter:saturate(1.12)}
+.realm-hub:after{position:absolute;content:"";z-index:-1;inset:0;background:linear-gradient(0deg,#090c10 2%,#08090b9c 50%,transparent)}
+.realm-hub>div{padding:24px;max-width:730px}.realm-hub h2{font-size:clamp(1.6rem,3vw,2.4rem);margin:.2em 0;color:#f7dba5}.realm-hub p{margin:.45em 0}
+.hub-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 16px}
+.hub-tabs button{display:flex;flex-direction:column;text-align:left;align-items:flex-start;justify-content:center;gap:6px;padding:12px 10px;background:#182022;border:1px solid #605c49;color:#e7d8ba;min-height:70px}
+.hub-tabs .selected{background:linear-gradient(140deg,#624e27,#302a1b);border-color:#f3d597;color:#fff0bf}
+.hub-tabs small{font-size:.75rem;color:#d4c9b6}
+.quest-journal{display:grid;gap:8px}.quest-journal h2{margin:8px 0}.quest-journal article{padding:12px;border:1px solid #514a3f;background:#12171c}.quest-journal article small{display:block;color:#b7dcb5}.quest-journal article p{margin:.2em 0;color:#bdb3a0}
+.side-quest{margin-top:16px}.target-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.target-row button{padding:6px 8px;font-size:.75rem;background:#16171c;border:1px solid #79694c;color:#efd7ad}.target-row button[aria-pressed=true]{background:#5d4724;border-color:#f2d391}
+.world-campaign .encounter-track{flex-wrap:wrap;max-width:220px}
+.playing-card.d,.archive-card.d{--house:#f7d48d;border-color:#f6d899;background:linear-gradient(155deg,#634a25,#221a0c);box-shadow:0 0 26px #d8ad5875}
+.playing-card.x,.archive-card.x{--house:#d4a0ff;border-color:#d796ff;background:linear-gradient(155deg,#372260,#111c3b 50%,#39203c);box-shadow:0 0 30px #936bff80}
+.playing-card.d .card-head,.playing-card.x .card-head{color:#fff1c8}
+.playing-card.d .art-energy{background:radial-gradient(ellipse at 48% 50%,#ffdb5450,transparent 60%)}
+.playing-card.x .art-energy{background:conic-gradient(from 20deg,#a57aff30,#29d7ca35,#f78dd835,#ebad5235,#a57aff30);animation:twin-aura 7s linear infinite}
+@keyframes twin-aura{to{transform:rotate(360deg) scale(1.2)}}
+[data-kind=twin] .spectacle-title{color:#ffe2a4;text-shadow:0 0 28px #dfb76a;font-size:clamp(2rem,5vw,4rem)}
+[data-kind=twin] .spectacle-subtitle{font-style:italic;color:#fff4de}
+@media(max-width:850px){.hub-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.world-title-acts{grid-template-columns:repeat(3,minmax(0,1fr))}.six-map .map-nodes{grid-template-columns:repeat(2,minmax(0,1fr))}.world-campaign .act-progress{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.playing-card.x .art-energy{animation:none}}
+body[data-quality=lite] .playing-card.x .art-energy{animation:none}
+.rpg-art-79{background-image:url('assets/rpg-79.webp')}
+.rpg-art-80{background-image:url('assets/rpg-80.webp')}
+.rpg-art-81{background-image:url('assets/rpg-81.webp')}
+.rpg-art-82{background-image:url('assets/rpg-82.webp')}
+.rpg-art-83{background-image:url('assets/rpg-83.webp')}
+.rpg-art-84{background-image:url('assets/rpg-84.webp')}
+.rpg-art-85{background-image:url('assets/rpg-85.webp')}
+.rpg-art-86{background-image:url('assets/rpg-86.webp')}
+.rpg-art-87{background-image:url('assets/rpg-87.webp')}
+.rpg-art-88{background-image:url('assets/rpg-88.webp')}
+.rpg-art-89{background-image:url('assets/rpg-89.webp')}
+.rpg-art-90{background-image:url('assets/rpg-90.webp')}
+.rpg-art-91{background-image:url('assets/rpg-91.webp')}
+.rpg-art-92{background-image:url('assets/rpg-92.webp')}
+.rpg-art-93{background-image:url('assets/rpg-93.webp')}
+.rpg-art-94{background-image:url('assets/rpg-94.webp')}
+.rpg-art-95{background-image:url('assets/rpg-95.webp')}
+.rpg-art-96{background-image:url('assets/rpg-96.webp')}
+.rpg-art-97{background-image:url('assets/rpg-97.webp')}
+.rpg-art-98{background-image:url('assets/rpg-98.webp')}
+.rpg-art-99{background-image:url('assets/rpg-99.webp')}
+.rpg-art-100{background-image:url('assets/rpg-100.webp')}
+.rpg-art-101{background-image:url('assets/rpg-101.webp')}
+.rpg-art-102{background-image:url('assets/rpg-102.webp')}
+.rpg-art-103{background-image:url('assets/rpg-103.webp')}
+.rpg-art-104{background-image:url('assets/rpg-104.webp')}
+.rpg-art-105{background-image:url('assets/rpg-105.webp')}
+.rpg-art-106{background-image:url('assets/rpg-106.webp')}
+.rpg-art-107{background-image:url('assets/rpg-107.webp')}
+.rpg-art-108{background-image:url('assets/rpg-108.webp')}
+.rpg-art-109{background-image:url('assets/rpg-109.webp')}
+.rpg-art-110{background-image:url('assets/rpg-110.webp')}
+.rpg-art-111{background-image:url('assets/rpg-111.webp')}
+.rpg-art-112{background-image:url('assets/rpg-112.webp')}
+.rpg-art-113{background-image:url('assets/rpg-113.webp')}
+.rpg-art-114{background-image:url('assets/rpg-114.webp')}
+.rpg-art-115{background-image:url('assets/rpg-115.webp')}
+.rpg-art-116{background-image:url('assets/rpg-116.webp')}
+
+#spectacle[data-kind="twin"][data-media="film"] canvas{visibility:visible;z-index:0}
+#spectacle[data-kind="twin"][data-media="film"] .spectacle-chrome{text-align:center;z-index:2}
+#spectacle[data-kind="twin"][data-media="film"] .spectacle-title{max-width:none;font-size:clamp(2rem,5vw,4rem);text-shadow:0 2px 8px #000,0 0 28px #d8aa55}
+#spectacle[data-kind="twin"] .spectacle-bottom{z-index:2}
+.world-campaign .aftermath-landscape{background-image:linear-gradient(0deg,#08090ed9,#0a0c171c 65%),var(--realm)!important;background-size:cover;background-position:center}
+
+/* The pilgrimage: a saved sequence, not dismissible tabs pretending to be choices. */
+.pilgrimage{display:grid;gap:18px;min-width:0}
+.pilgrimage-rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:7px;list-style:none;margin:0;padding:0}
+.pilgrimage-rail li{display:flex;align-items:center;gap:8px;min-height:52px;border:1px solid #5b4c3766;background:#101319aa;padding:9px 10px;line-height:1.2;font-size:.78rem;border-radius:4px;color:#a6a49c}
+.pilgrimage-rail li span{font-size:1.15rem;color:#958161}.pilgrimage-rail li.current{border-color:#d9b66b;background:linear-gradient(130deg,#4a3a23,#26231e);color:#fff0c8;box-shadow:0 0 16px #d5b35b38}.pilgrimage-rail li.current span{color:#ffdd92}.pilgrimage-rail li.done{color:#cee9ba;border-color:#5b8055}.pilgrimage-rail li.done span{color:#9bde91}
+.pilgrimage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pilgrimage-head h2{margin:.12em 0;font-size:clamp(1.5rem,2.8vw,2.4rem);color:#f0d8a7}.pilgrimage-head>span{color:#c9c3ab}
+.counsel-scene,.expedition-report{display:grid;grid-template-columns:minmax(145px,.78fr) minmax(0,1.2fr);gap:clamp(14px,2vw,30px);align-items:stretch;overflow:hidden;border:1px solid #ae92587c;background:radial-gradient(ellipse at 14% 50%,#63442456,transparent 60%),#0c1118;padding:clamp(10px,2vw,22px);box-shadow:0 10px 55px #0005}
+.counsel-scene.disorder{border-color:#a479ca;background:radial-gradient(ellipse at 14% 50%,#683ca24d,transparent 60%),#121020}
+.counsel-art{position:relative;isolation:isolate;overflow:hidden;min-height:260px;max-height:510px;border:1px solid #ba9656;box-shadow:inset 0 0 30px #0a0a07}.counsel-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;animation:oracle-idle 14s ease-in-out infinite alternate}.counsel-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#0709148c,transparent 45%);box-shadow:inset 0 0 35px #0b0c0c88}
+.disorder .counsel-art{border-color:#a37ce8}.counsel-text,.expedition-report>div:nth-child(2){align-self:center;padding:.4rem .2rem}.counsel-text h2{font-size:clamp(1.5rem,3vw,2.7rem);margin:.3em 0;color:#ffe2a7}.disorder .counsel-text h2{color:#e6bbff}
+.counsel-text blockquote{font-family:Lora,Georgia,serif;font-size:clamp(1rem,1.9vw,1.4rem);line-height:1.6;margin:1.2rem 0;color:#f7ecd7;border-left:2px solid #b79854;padding-left:1rem}.disorder blockquote{border-color:#c38df7}
+.counsel-question,.briefing-note{background:#080d16b0;border-left:3px solid #c09b5f;padding:12px 15px;line-height:1.5}.counsel-question p,.briefing-note p{margin:.4em 0}.omen-promise{color:#f6d28b;font-weight:600}
+.pilgrimage-onward{margin-top:20px;display:flex;justify-content:flex-end}.pilgrimage-onward button{min-height:48px;font-size:1rem}.expedition-art{min-height:200px;display:grid}.expedition-art .art{height:100%;min-height:240px;background-size:cover;background-position:center}.readiness-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px;margin:20px 0}.readiness-stats>div{padding:14px;background:#121b21;border:1px solid #685c47;display:grid;gap:4px}.readiness-stats b{font-size:1.5rem;color:#eacf8a}.readiness-stats small{color:#cbc7b9}.legend-ready{display:block;font-size:.72rem;color:#f5d68a;font-weight:600;text-shadow:0 0 10px #edcf8b70}
+@keyframes oracle-idle{from{transform:scale(1)}to{transform:scale(1.055)}}
+@media(max-width:720px){.counsel-scene,.expedition-report{grid-template-columns:1fr}.counsel-art{min-height:0;height:265px}.counsel-art img{object-fit:contain;background:#090d15}.pilgrimage-rail li{min-height:42px;font-size:.72rem}.pilgrimage-onward button{width:100%}}
+@media(prefers-reduced-motion:reduce){.counsel-art img{animation:none}}body[data-quality=lite] .counsel-art img{animation:none}
+
+/* Equilibrium: restrained gold / spectrum treatment, in the Twins' family. */
+.rpg-art-117{background-image:url('assets/rpg-117.webp')}
+.playing-card.q,.archive-card.q,.inspect-layout.q{--house:#f7ddaa;--twin-accent:#ffe4af;background:linear-gradient(145deg,#4a371c,#171c27 48%,#372445);border-color:#e0c294;box-shadow:0 0 0 1px #ae8c67,0 4px 20px #a68cf04a}
+.playing-card.q .card-copy strong,.archive-card.q h3,.inspect-layout.q h2{color:#ffe4af}

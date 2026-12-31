@@ -1,0 +1,40 @@
+/* Quiet chapter coda, designed as a printed Council folio. No animation or new media. */
+.council-research{max-width:900px;margin:clamp(1rem,4vh,3rem) auto;padding:0 clamp(.65rem,2vw,1.5rem)}
+.research-parchment{color-scheme:dark;color:#e4d1a8;background:radial-gradient(ellipse at 45% 18%,#211c13 0%,#13110e 62%,#090908 100%);border:1px solid #b49a61;outline:1px solid #6d5734;outline-offset:-8px;box-shadow:0 12px 42px #0009;padding:clamp(1.45rem,5vw,3rem);overflow-wrap:anywhere}
+.research-parchment header{text-align:center}
+.research-parchment h1{font-size:clamp(1.85rem,4.6vw,3.05rem);color:#f3d58c;letter-spacing:-.035em;line-height:1.14;margin:.35rem 0}
+.research-kicker{color:#d6b573;font-size:.78rem;font-weight:bold;letter-spacing:.07em;text-transform:uppercase}
+.research-seal{color:#c4a268;font-size:1.4rem;line-height:1.5;margin:.35rem 0}
+.research-reading h2{font-size:1.21rem;line-height:1.3;margin:.65rem 0 .45rem}
+.research-parchment .research-reading h2{color:#ebce91}
+.research-reading p{line-height:1.55;font-size:1rem}
+.research-references{list-style:none;padding:0;margin:1rem 0}
+.research-references li{padding:.62rem 0;border-top:1px solid #947c505e}
+.research-references a{font-weight:bold;text-decoration:underline;text-underline-offset:.18em}
+.research-parchment a{color:#f0cd84}
+.research-parchment a:hover{color:#fff0c7}
+.research-references small{display:block;font-size:.76rem;margin:.25rem 0;color:inherit;opacity:.86}
+.research-references li p{margin:.25rem 0}
+.research-note{font-size:.82rem;line-height:1.5;color:#c9b58e;font-style:italic}
+.research-parchment .research-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.65rem;margin:1.25rem 0 0;padding:1rem 0 0;border:0;border-top:1px solid #92794e80;background:none;color:#d8bd85}
+.research-footer button.gold{background:#d8b773;color:#1d160d;border-color:#edcf8f;min-height:44px;box-shadow:none}
+.research-footer button.gold:hover{background:#f0d69c;color:#1d160d}
+.research-footer span{font-size:.86rem}
+#screen .research-parchment :focus-visible{outline-color:#f3d58c}
+.research-archive .research-reading{padding:.3rem .65rem}
+.research-archive .research-references a{color:#e8cc90}
+.research-archive .research-references li{padding:.5rem 0}
+.card-practice{font-size:.8rem;line-height:1.5;margin-top:.45rem}
+.card-practice summary{cursor:pointer;color:#e1c68e;text-decoration:none}
+.card-practice p{margin:.35rem 0 0!important}
+.practice-analogue{border-left:1px solid #8c754b;padding-left:.6rem}
+@media(max-width:600px){.research-parchment{padding:1.45rem 1.2rem}.research-footer button{width:100%}.research-reading p{font-size:1rem}.card-practice summary{min-height:44px;display:flex;align-items:center}}
+
+/* Optional victory folio, preserving the ending scene and its music underneath. */
+#council-reading{width:min(850px,94vw);max-width:94vw;max-height:90vh;background:#100e0b;border:0;border-radius:0}
+#council-reading .research-parchment{display:block;box-shadow:none}
+#council-reading .research-parchment p{color:inherit}
+#council-reading .research-parchment .research-note{color:#c9b58e}
+#council-reading .research-parchment .research-seal{color:#c4a268}
+#council-reading .research-parchment h1{font-size:clamp(1.8rem,4vw,2.65rem)}
+#council-reading .research-parchment :focus-visible{outline:2px solid #f3d58c;outline-offset:3px}

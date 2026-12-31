@@ -1,0 +1,34 @@
+GRC: Vanguard | The Governance Wars
+Created by John Flack / i on GRC
+Original code and technical documentation: MIT (see LICENSE).
+Original game media: separate game-bundle policy (MEDIA-PERMISSION.txt).
+Neither policy changes third-party licenses.
+
+Lora font: Copyright 2011 The Lora Project Authors
+https://github.com/cyrealtype/Lora-Cyrillic
+SIL Open Font License 1.1; full accompanying text in assets/Lora-OFL.txt.
+
+Cat effects (cat-meow.mp3, cat-victory.mp3): inherited byte-identical
+MP3 exports from Vanguard Classic, whose technical README credits
+George Miquilena (17 July 2012), CC0 1.0:
+https://commons.wikimedia.org/wiki/File:Maullido_de_gata_hembra_joven.ogg
+https://commons.wikimedia.org/wiki/File:Maullido_de_gata_hembra.ogg
+https://creativecommons.org/publicdomain/zero/1.0/
+Individual mapping is inferred from duration; originals not independently
+compared to the MP3s. Kitty cinematic audio is a separate original Sound-generated effects track,
+replaced December 26, 2026; the same recording is used by both film versions.
+
+Flite speech synthesis used for selected mechanical/regional dialogue,
+a build-time tool only; Carnegie Mellon University and contributors.
+https://github.com/festvox/flite/blob/master/COPYING
+See FLITE-BUILD-TOOL-NOTICE.txt for the local distribution notice.
+FFmpeg and other build tools are not bundled as application software.
+
+Herman Melville, Moby-Dick (1851), original public-domain text. No claim
+to any later adaptation or performance.
+Independent educational fantasy game. Not a real risk calculation,
+audit or compliance tool; no endorsement by any framework or franchise.
+
+The project records provenance at individual or batch level, including
+original generated media and inherited project assets. These notices
+are not a warranty of third-party rights.

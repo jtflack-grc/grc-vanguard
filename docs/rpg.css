@@ -1,0 +1,106 @@
+/* RPG expansion: keep the rules visible, the artwork readable, and the Council useful. */
+.rpg-art{background-position:center;background-size:cover;background-repeat:no-repeat}
+.hero-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hero-pick{min-height:160px;align-items:stretch}
+.hero-pick>.art{flex:0 0 35%;width:35%;height:auto;aspect-ratio:auto;align-self:stretch}
+.hero-pick>div:nth-child(2){align-content:center;gap:.35rem}
+.hero-pick .class-specialty{color:var(--house);font-weight:700}
+.hero-pick small{line-height:1.35;font-size:.82rem}
+.hero-pick.selected{background:linear-gradient(115deg,#131b14,#242319)}
+.battle .playing-card{flex:0 0 clamp(212px,16vw,260px);width:auto;max-width:none;min-width:0;align-self:stretch;text-align:left}
+.battle .playing-card .card-window .art{aspect-ratio:1/.76}
+.battle .playing-card .card-head{font-size:.8rem}
+.playing-card .card-copy{padding:.7rem .75rem .8rem;gap:.35rem}
+.playing-card .card-copy strong{font-size:1.05rem;line-height:1.2}
+.playing-card .card-copy .card-mechanics{font-size:.87rem;line-height:1.35;color:#f3e2b9;font-weight:600}
+.playing-card .card-copy .card-lesson{font-size:.78rem;line-height:1.42;color:#d4dccc;border-top:1px solid color-mix(in srgb,var(--house) 37%,#232b23);padding-top:.45rem;margin-top:.15rem}
+.card-lesson b{display:block;color:var(--house);font-size:.66rem;letter-spacing:.065em;text-transform:uppercase;margin-bottom:.15rem}
+.battle .playing-card:disabled{opacity:.78;filter:saturate(.8)}
+.battle .playing-card.recommended{border:2px solid #b6f3a0;box-shadow:0 0 14px #87d46b55}
+.recommended-note{display:block;border:1px solid #7ca76b;background:#274226;color:#dcf5cb;padding:.27rem .4rem;font-size:.71rem;text-align:center;margin-top:auto}
+.battle .hand{align-items:stretch;justify-content:safe center;scrollbar-color:#7a8156 #132018;gap:.65rem}
+.hand-hint{color:#dbebc8;font-size:.89rem;padding:.4rem .5rem}
+.reward-grid .playing-card{max-width:285px;flex:1 1 210px}
+.ongoing-status:empty{display:none}.ongoing-status{font-size:.73rem;color:#b6d2b2;line-height:1.3}
+.meter.xp progress{accent-color:#d8b76d}.meter.xp{color:#dfc377}
+.optional-sites,.quartermaster{margin:1.5rem 0 0;border-top:1px solid #615a40;padding-top:1.15rem}
+.site-grid,.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.site-card,.shop-card{padding:0;overflow:hidden;text-align:left;background:#161e16;border:1px solid #716347;display:flex;flex-direction:column;gap:0;min-width:0;align-items:stretch}
+.site-card>.art,.shop-card>.art{width:100%;aspect-ratio:2/1;background-position:center 45%;flex:none}
+.site-card>div:not(.art),.shop-card>span{padding:.65rem;display:grid;gap:.38rem}
+.site-card strong,.shop-card b{font-size:1rem;line-height:1.2;color:#fff1cf}
+.site-card p,.shop-card small{font-size:.8rem;line-height:1.38}
+.site-card small{color:#cbe6b5;font-size:.77rem;line-height:1.3}
+.site-card:disabled,.shop-card:disabled{opacity:.72}
+.shop-card{border-color:var(--house)}
+.shop-card small:first-of-type{color:var(--house)}
+.talent-open{margin-left:auto}
+#progression{max-width:min(820px,95vw);width:100%;max-height:90vh}
+#progression article{position:relative;display:grid;gap:.8rem;padding:1.35rem}
+.talent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.talent-node{text-align:left;display:grid;gap:.5rem;background:#171b14;border-color:#776845;padding:.8rem;min-height:120px;align-content:start}
+.talent-node strong{color:#f4e7c1;font-size:1.18rem}.talent-node small{color:#d6ddc9;line-height:1.35}
+.talent-node b{color:#b6df9e;font-size:.78rem}.talent-node:disabled{opacity:.69}.talent-node.earned{opacity:1;border-color:#8ccf7b;background:#233521}
+.equipped-grid{display:grid;gap:.6rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+.equipped-relic{display:flex;align-items:center;gap:.55rem;background:#151d15;border:1px solid #71654a;padding:.45rem;min-width:0}
+.equipped-relic>.art{width:54px;flex:none;aspect-ratio:1}
+.equipped-relic div:not(.art){display:grid;gap:.25rem}
+.equipped-relic b{font-size:.85rem;color:#e1c184}
+.equipped-relic small{font-size:.72rem;line-height:1.25}
+.deck-analysis{display:grid;grid-template-columns:auto auto minmax(100px,1fr) minmax(120px,1fr);gap:.7rem;border:1px solid #675b3e;padding:.5rem .65rem;background:#151e16}
+.deck-analysis>div{display:grid;align-content:center;gap:.25rem}
+.deck-analysis>div>b{font-size:1.2rem;color:#f4dda1}.deck-analysis small{font-size:.7rem}
+.mana-curve span{display:grid;grid-template-columns:3.8rem 1fr 1.25rem;align-items:center;gap:.3rem;font-size:.72rem}
+.mana-curve progress{height:.4rem;width:100%}
+.house-distribution span{font-size:.72rem;color:var(--house);background:none}
+.deck-actions{flex-wrap:wrap}
+.deck-actions button:last-child{margin-left:0}
+.reward-alt-heading{margin-top:1.3rem}
+.reward-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin:.65rem 0}
+.reward-choice{padding:.8rem;display:grid;align-content:start;gap:.4rem;text-align:left;background:#131d15;border:1px solid #8e764c}
+.reward-choice>span{color:#d0b981;font-size:.73rem}.reward-choice b{font-size:1.05rem;color:#fff2c7}.reward-choice small{font-size:.8rem;line-height:1.3}
+.relic-choice>.art{aspect-ratio:2/1;width:100%}
+@media(min-width:1101px){.battle-layout .stats{gap:.18rem;padding:.42rem .55rem}.battle-layout .stats .stat{font-size:.72rem}.battle-layout .stats .meter{margin:0}.battle-layout .stats .meter>div{font-size:.72rem}.battle-layout .hero-stat .art{width:34px}.battle-layout .hero-stat small{font-size:.64rem}.battle-layout .encounter,.battle-layout>.journal{height:clamp(260px,33vh,365px);min-height:260px}}
+@media(max-width:1050px){.hero-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.hero-grid{grid-template-columns:1fr}.hero-pick{min-height:134px}.hero-pick>.art{width:32%;flex:0 0 32%}.battle .playing-card{flex-basis:208px}.battle .hand{justify-content:flex-start}.site-grid,.shop-grid{grid-template-columns:1fr}.site-card,.shop-card{display:grid;grid-template-columns:90px 1fr}.site-card>.art,.shop-card>.art{aspect-ratio:1;height:100%;width:90px;align-self:stretch}.reward-options,.equipped-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.deck-analysis{grid-template-columns:1fr 1fr;gap:.45rem}.talent-node{padding:.65rem}.talent-node strong{font-size:1rem}}
+@media(max-width:400px){.talent-grid,.equipped-grid{grid-template-columns:1fr}.talent-open{margin-left:0}}
+.rpg-art-43{background-image:url("assets/rpg-43.webp")}
+.rpg-art-44{background-image:url("assets/rpg-44.webp")}
+.rpg-art-45{background-image:url("assets/rpg-45.webp")}
+.rpg-art-46{background-image:url("assets/rpg-46.webp")}
+.rpg-art-47{background-image:url("assets/rpg-47.webp")}
+.rpg-art-48{background-image:url("assets/rpg-48.webp")}
+.rpg-art-49{background-image:url("assets/rpg-49.webp")}
+.rpg-art-50{background-image:url("assets/rpg-50.webp")}
+.rpg-art-51{background-image:url("assets/rpg-51.webp")}
+.rpg-art-52{background-image:url("assets/rpg-52.webp")}
+.rpg-art-53{background-image:url("assets/rpg-53.webp")}
+.rpg-art-54{background-image:url("assets/rpg-54.webp")}
+.rpg-art-55{background-image:url("assets/rpg-55.webp")}
+.rpg-art-56{background-image:url("assets/rpg-56.webp")}
+.rpg-art-57{background-image:url("assets/rpg-57.webp")}
+.rpg-art-58{background-image:url("assets/rpg-58.webp")}
+.rpg-art-59{background-image:url("assets/rpg-59.webp")}
+.rpg-art-60{background-image:url("assets/rpg-60.webp")}
+.rpg-art-61{background-image:url("assets/rpg-61.webp")}
+.rpg-art-62{background-image:url("assets/rpg-62.webp")}
+.rpg-art-63{background-image:url("assets/rpg-63.webp")}
+.rpg-art-64{background-image:url("assets/rpg-64.webp")}
+.rpg-art-65{background-image:url("assets/rpg-65.webp")}
+.rpg-art-66{background-image:url("assets/rpg-66.webp")}
+.rpg-art-67{background-image:url("assets/rpg-67.webp")}
+.rpg-art-68{background-image:url("assets/rpg-68.webp")}
+.rpg-art-69{background-image:url("assets/rpg-69.webp")}
+.rpg-art-70{background-image:url("assets/rpg-70.webp")}
+.rpg-art-71{background-image:url("assets/rpg-71.webp")}
+.rpg-art-72{background-image:url("assets/rpg-72.webp")}
+.rpg-art-73{background-image:url("assets/rpg-73.webp")}
+.rpg-art-74{background-image:url("assets/rpg-74.webp")}
+.rpg-art-75{background-image:url("assets/rpg-75.webp")}
+.rpg-art-76{background-image:url("assets/rpg-76.webp")}
+.rpg-art-77{background-image:url("assets/rpg-77.webp")}
+.rpg-art-78{background-image:url("assets/rpg-78.webp")}
+/* Campaign-only counters remain visible at camp, leaving the battle hand unobstructed. */
+.battle .camp-stat{display:none}
+.battle .hand-hint{margin:.15rem 0 .25rem;padding:.22rem .45rem;background:#172319;border-left:2px solid #9bc37b}
+@media(min-width:1101px){.battle-layout .encounter,.battle-layout>.journal{height:clamp(244px,30vh,325px);min-height:244px}}

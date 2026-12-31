@@ -1,0 +1,20 @@
+.guide-mark{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:1.15rem;height:1.15rem;min-height:0;min-width:0;padding:0;margin:0 .1rem;border-radius:50%;border:1px solid #ad9c69;color:#e6cf93;background:#1a201a;font:700 .72rem/1 system-ui;cursor:help;box-shadow:none}
+.guide-mark:focus-visible,.guide-mark:hover{outline:2px solid #dfcb90;outline-offset:2px;color:#fff}
+.field-tooltip{position:fixed;z-index:1000;max-width:min(22rem,calc(100vw - 16px));padding:.75rem .9rem;background:#121811;color:#e8dfc1;border:1px solid #ac9965;box-shadow:0 8px 28px #000b;font-size:.87rem;line-height:1.5;pointer-events:none}
+.field-tooltip[hidden]{display:none}
+#field-help{max-width:min(30rem,calc(100vw - 2rem))}
+#field-help p{line-height:1.6}
+.guide-cue{padding:.55rem .8rem;border-left:2px solid #ab9966;color:#e3d5aa;background:#20251d;font-size:.85rem;margin:.6rem 0}
+.reward-priorities{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.reward-category{min-width:0;border:1px solid #695e43;background:#171d16;padding:1rem}
+.reward-category h3{margin:0 0 .25rem;color:#e1c98e}
+.reward-category>p{margin:.3rem 0 .85rem;color:#c7c1a9;font-size:.85rem}
+.reward-category .reward-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:0}
+.reward-category .reward-choice{min-width:0;min-height:0;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;white-space:normal}
+.reward-category .relic-choice .art{width:100%;aspect-ratio:2.2;object-fit:cover;max-height:95px}
+.reward-category .relic-choice strong{color:#e6c984;font-size:.8rem;margin-top:auto}
+.card-rewards{margin-bottom:1rem}.card-rewards .reward-grid{margin:0}
+.progression-resources{color:#d5c598}
+@media(max-width:920px){.reward-priorities{grid-template-columns:1fr}}
+@media(max-width:480px){.reward-category{padding:.7rem}.reward-category .reward-options{gap:.4rem}.guide-mark{width:1.25rem;height:1.25rem}}
+.reward-jump{margin:.25rem 0 .65rem;padding:.4rem .7rem;font-size:.85rem}

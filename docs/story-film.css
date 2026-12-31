@@ -1,0 +1,96 @@
+#story-film{position:fixed;inset:0;margin:auto;width:min(1120px,96vw);max-width:none;max-height:96dvh;padding:0;border:1px solid #ad8952;background:#0b0909;color:#f4e7d0;overflow:auto;box-shadow:0 0 100px #000}
+#story-film::backdrop{background:#080607f5}
+.story-frame{position:relative;aspect-ratio:16/9;background:#111;overflow:hidden}
+.story-frame video,.story-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.story-poster{object-fit:cover}
+#story-film.story-still video,#story-film.story-failed video{opacity:0}
+.story-film-head{position:absolute;top:0;left:0;right:0;padding:clamp(12px,3vw,32px);background:linear-gradient(#000d,transparent);pointer-events:none}
+.story-film-head h2{font-size:clamp(20px,3.2vw,44px);margin:0;color:#f1d398;text-shadow:0 2px 12px #000}
+.story-kicker{font-size:.8rem;color:#e4b973;text-transform:uppercase;letter-spacing:.13em;margin:0 0 5px}
+.story-subtitle{position:absolute;bottom:0;left:0;right:0;margin:0;min-height:3.8em;display:grid;align-content:center;padding:1.1rem clamp(16px,5vw,65px);background:linear-gradient(transparent,#000e 28%);text-align:center;line-height:1.52;font-size:clamp(1rem,2vw,1.35rem);text-shadow:0 1px 3px black}
+.story-film-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px;padding:12px 18px}
+.story-film-controls button{min-height:40px}
+#story-film details{margin:0 18px 14px;padding:10px 0;color:#d8c9ae}
+#story-film summary{cursor:pointer}
+.story-transcript p{margin:.7rem 0}
+.finale-gate{position:relative;isolation:isolate;border:1px solid #a66f4a;overflow:hidden;min-height:650px;display:grid;grid-template-columns:minmax(250px,.8fr) minmax(300px,1fr);align-items:center;gap:clamp(18px,4vw,54px);padding:clamp(18px,4vw,60px);background:#130d0d url("assets/final-chamber.webp") center/cover}
+.finale-gate::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1119,#140c0cec 51%,#140c0de8)}
+.finale-gate-art{width:100%;max-height:64vh;object-fit:contain;filter:drop-shadow(0 0 24px #bd392c66)}
+.finale-gate h1{font-size:clamp(2.3rem,5vw,5rem);color:#e3ad78;line-height:1.03;margin:.2em 0}
+.finale-gate-copy{max-width:640px}
+.finale-gate-copy .lede{color:#efe0c8}
+.final-phase-list{list-style:none;margin:18px 0;padding:0;border-block:1px solid #96744877}
+.final-phase-list li{padding:8px 4px;color:#dfc5a4}
+.final-phase-list li+li{border-top:1px solid #96744833}
+.final-gate-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.final-gate-stats{display:flex;flex-wrap:wrap;gap:18px;padding:14px 0}
+.final-gate-stats b{display:block;color:#f2cb8d;font-size:1.4em}
+.battle .encounter-unaccountable .arena-landscape{background-image:url("assets/final-chamber.webp");background-position:center;background-size:cover}
+.encounter-unaccountable .arena-glow{background:radial-gradient(ellipse,#cf321438,transparent 66%)}
+@media(max-width:700px){.finale-gate{grid-template-columns:1fr;min-height:0}.finale-gate-art{max-height:42vh}.story-frame{aspect-ratio:4/3}.story-subtitle{padding:10px;font-size:clamp(.9rem,3vw,1rem)}.story-film-controls{padding:10px}}
+
+.closing-pledge{max-width:650px;margin:.2rem auto .8rem;color:#e4c999;font:italic 1.13rem/1.7 Lora,Georgia,serif;border-top:1px solid #b59a5855;padding-top:1rem}
+
+/* The familiar needs neither a title nor a prophecy. */
+#story-film.story-wordless .story-frame{background:#080808}
+#story-film.story-wordless .story-film-head,#story-film.story-wordless .story-subtitle,#story-film.story-wordless details{display:none}
+#story-film.story-wordless.story-failed .story-subtitle{display:grid}
+#story-film.story-wordless .story-poster{object-fit:contain;width:100%;height:100%;top:0;left:0}
+
+/* The world recedes before the next scene takes its first breath. */
+#story-film.story-entrance[open]{animation:story-entrance 1.25s cubic-bezier(.22,.61,.36,1) both}
+#story-film.story-entrance[open]::backdrop{animation:story-backdrop 1.05s ease both}
+/* The preceding title card has already darkened the world. */
+#story-film.story-after-title.story-entrance[open]::backdrop{animation:none;background:#080808}
+@keyframes story-entrance{0%,15%{opacity:0;transform:translateY(12px) scale(.989)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes story-backdrop{0%{background:#08060700}100%{background:#080607f5}}
+@media(prefers-reduced-motion:reduce){#story-film.story-entrance[open],#story-film.story-entrance[open]::backdrop{animation:none!important}}
+
+/* The finale is one cinematic, with an unbroken title-card stage before playback. */
+#story-film.story-finale-intro-active[open]{inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;min-width:0;margin:0;border:0;border-radius:0;overflow:hidden;background:radial-gradient(ellipse at 50% 53%,#25080d 0%,#100307 28%,#030102 63%,#000 87%)}
+#story-film.story-finale-intro-active::backdrop{background:#000}
+#story-film.story-finale-intro-active > :not(.story-finale-title){display:none}
+.story-finale-title[hidden]{display:none!important}
+#story-film.story-finale-intro-active .story-finale-title{box-sizing:border-box;display:grid;place-items:center;width:100%;height:100%;padding:clamp(18px,5vw,64px)}
+#story-film .story-finale-title h2{font-family:Lora,Georgia,serif;font-size:clamp(2.1rem,7.2vw,6rem);font-weight:400;line-height:1.18;letter-spacing:.065em;color:#f4dbca;text-shadow:0 0 18px #701e2a,0 0 58px #5c101c;text-align:center;text-wrap:balance;max-width:92vw;overflow-wrap:break-word;margin:0;outline:none}
+#story-film.story-finale-intro-active:not(.story-still) .story-finale-title h2{animation:story-finale-reveal 1.6s ease-out both}
+#story-film .story-finale-skip{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));min-height:44px;background:none;border:0;color:#c4bcae;font-size:.9rem;padding:.7rem .8rem}
+#story-film .story-finale-skip:hover{color:#fff4de;background:#161616}
+@keyframes story-finale-reveal{0%{opacity:.1;transform:scale(.97);filter:blur(4px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){#story-film .story-finale-title h2{animation:none!important}}
+
+/* Keep autoplay and buffering recovery visible, including the wordless film. */
+#story-film .story-play-status{flex:1 1 100%;margin:0;color:#e2d4b9;font-size:.86rem;line-height:1.4;text-align:center}
+#story-film [hidden]{display:none!important}
+#story-film .story-play{border-color:#bb9a61;color:#ffebbd}
+
+/* Film framing follows the speaker, never recoloring the authored film. */
+#story-film{--film-ink:#e9d1a2;border-color:#8b7954}
+#story-film[data-film="opening"]{--film-ink:#f2d28c;border-color:#b69a62}
+#story-film[data-film="midpoint"]{--film-ink:#e2baff;border-color:#a486bf}
+#story-film[data-film="epilogue"]{--film-ink:#f0e1c5;border-top-color:#e2baff;border-bottom-color:#f2d28c}
+#story-film[data-film="final"]{--film-ink:#edb9a1;border-color:#a56952}
+#story-film:not(.story-wordless) .story-film-head{
+ background:linear-gradient(180deg,#090b0de8,transparent);padding:clamp(12px,2.4vw,26px);
+}
+#story-film:not(.story-wordless) .story-film-head h2{
+ color:var(--film-ink);font-size:clamp(1.35rem,2.7vw,2.4rem);line-height:1.16;max-width:32ch;text-shadow:0 2px 6px #000;
+}
+#story-film:not(.story-wordless) .story-kicker{color:var(--film-ink);letter-spacing:.11em}
+#story-film:not(.story-wordless) .story-subtitle{
+ color:#f5eee0;background:linear-gradient(transparent,#080b0beb 22%);line-height:1.5;
+}
+#story-film:not(.story-wordless) .story-film-controls,#story-film:not(.story-wordless) details{color:#dfd7c7}
+#story-film:not(.story-wordless) .story-film-controls{border-top:1px solid #5b5241}
+#story-film:not(.story-wordless) .story-film-controls button{min-height:44px}
+@media(max-width:700px){
+ #story-film:not(.story-wordless) .story-film-head h2{font-size:clamp(1.2rem,4.5vw,1.65rem)}
+ #story-film:not(.story-wordless) .story-subtitle{font-size:clamp(.92rem,3.2vw,1rem);padding:.8rem .8rem .6rem}
+}
+
+/* Opening-to-report: conceal the whole cinema while holding the last frame. */
+#story-film.story-report-out[open]{overflow:hidden;animation:none;border-color:transparent}
+#story-film.story-report-out[open]::backdrop{background:#080704;animation:none}
+#story-film.story-report-out[open]::after{content:"";position:fixed;inset:0;z-index:100;background:#080704;pointer-events:none;animation:report-fade-out 480ms ease-in both}
+@keyframes report-fade-out{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#story-film.story-report-out[open]::after{animation:none}}
